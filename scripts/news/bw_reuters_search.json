@@ -1,6 +1,6 @@
 {
  "id": "bw_reuters_search",
- "version": 1,
+ "version": 2,
  "category": "news",
  "requires_login": false,
  "status": "needs_input",
@@ -46,7 +46,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  var apiQuery = JSON.stringify({keyword: new URLSearchParams(location.search).get('query') || '', offset: 0, orderby: 'display_date:desc', size: 20, website: 'reuters'});\n  var apiUrl = 'https://www.reuters.com/pf/api/v3/content/fetch/articles-by-search-v2?query=' + encodeURIComponent(apiQuery);\n  try {\n    var resp = await fetch(apiUrl, {credentials: 'include'});\n    if (resp.ok) {\n      var data = await resp.json();\n      var articles = data.result?.articles || data.articles || [];\n      return articles.slice(0, 20).map(function(a, i) {\n        return {rank: i+1, title: a.title || a.headlines?.basic || '', date: (a.display_date || a.published_time || '').split('T')[0], section: a.taxonomy?.section?.name || '', url: a.canonical_url ? 'https://www.reuters.com' + a.canonical_url : ''};\n      });\n    }\n  } catch(e) {}\n  var items = document.querySelectorAll('[class*=\"search-result\"], [data-testid*=\"SearchResult\"]');\n  var results = [];\n  items.forEach(function(el, idx) {\n    var a = el.querySelector('a');\n    var title = a ? a.textContent.trim() : '';\n    var href = a ? a.getAttribute('href') : '';\n    if (title) results.push({rank: idx+1, title: title, url: href && !href.startsWith('http') ? 'https://www.reuters.com'+href : href});\n  });\n  return results.slice(0, 20);\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  var apiQuery = JSON.stringify({keyword: new URLSearchParams(location.search).get('query') || '', offset: 0, orderby: 'display_date:desc', size: 20, website: 'reuters'});\n  var apiUrl = 'https://www.reuters.com/pf/api/v3/content/fetch/articles-by-search-v2?query=' + encodeURIComponent(apiQuery);\n  try {\n    var resp = await fetch(apiUrl, {credentials: 'include'});\n    if (resp.ok) {\n      var data = await resp.json();\n      var articles = data.result?.articles || data.articles || [];\n      return articles.slice(0, 20).map(function(a, i) {\n        return {rank: i+1, title: a.title || a.headlines?.basic || '', date: (a.display_date || a.published_time || '').split('T')[0], section: a.taxonomy?.section?.name || '', url: a.canonical_url ? 'https://www.reuters.com' + a.canonical_url : ''};\n      });\n    }\n  } catch(e) {}\n  var items = document.querySelectorAll('[class*=\"search-result\"], [data-testid*=\"SearchResult\"]');\n  var results = [];\n  items.forEach(function(el, idx) {\n    var a = el.querySelector('a');\n    var title = a ? a.textContent.trim() : '';\n    var href = a ? a.getAttribute('href') : '';\n    if (title) results.push({rank: idx+1, title: title, url: href && !href.startsWith('http') ? 'https://www.reuters.com'+href : href});\n  });\n  return results.slice(0, 20);\n})()\n})();",
     "title": "提取数据",
     "into": "result",
     "pos": [

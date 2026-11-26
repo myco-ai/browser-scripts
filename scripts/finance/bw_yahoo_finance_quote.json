@@ -1,9 +1,9 @@
 {
  "id": "bw_yahoo_finance_quote",
- "version": 1,
+ "version": 2,
  "category": "finance",
  "requires_login": false,
- "status": "needs_input",
+ "status": "verified",
  "origin": {
   "source": "BrowserWing builtin-scripts (MIT)",
   "id": "builtin-yahoo-finance-quote"
@@ -46,7 +46,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  try {\n    var sym = location.pathname.split('/quote/')[1]?.split('/')[0] || '';\n    var chartUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1d';\n    var resp = await fetch(chartUrl);\n    if (resp.ok) {\n      var d = await resp.json();\n      var meta = d?.chart?.result?.[0]?.meta || {};\n      var price = meta.regularMarketPrice;\n      var prevClose = meta.previousClose || meta.chartPreviousClose;\n      var change = price != null && prevClose != null ? (price - prevClose).toFixed(2) : null;\n      var changePct = change != null && prevClose ? ((change / prevClose) * 100).toFixed(2) + '%' : null;\n      return [{symbol: meta.symbol || sym, name: meta.shortName || meta.longName || sym, price: price, change: change, changePercent: changePct, high: meta.regularMarketDayHigh, low: meta.regularMarketDayLow, volume: meta.regularMarketVolume, currency: meta.currency, exchange: meta.exchangeName}];\n    }\n  } catch(e) {}\n  var priceEl = document.querySelector('[data-testid=\"qsp-price\"]');\n  var titleEl = document.querySelector('title');\n  if (priceEl) {\n    return [{symbol: location.pathname.split('/quote/')[1]?.split('/')[0] || '', name: titleEl ? titleEl.textContent.split('(')[0].trim() : '', price: priceEl.textContent.replace(/,/g,''), change: null, changePercent: null}];\n  }\n  return [{error: 'Could not fetch quote'}];\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  try {\n    var sym = location.pathname.split('/quote/')[1]?.split('/')[0] || '';\n    var chartUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1d';\n    var resp = await fetch(chartUrl);\n    if (resp.ok) {\n      var d = await resp.json();\n      var meta = d?.chart?.result?.[0]?.meta || {};\n      var price = meta.regularMarketPrice;\n      var prevClose = meta.previousClose || meta.chartPreviousClose;\n      var change = price != null && prevClose != null ? (price - prevClose).toFixed(2) : null;\n      var changePct = change != null && prevClose ? ((change / prevClose) * 100).toFixed(2) + '%' : null;\n      return [{symbol: meta.symbol || sym, name: meta.shortName || meta.longName || sym, price: price, change: change, changePercent: changePct, high: meta.regularMarketDayHigh, low: meta.regularMarketDayLow, volume: meta.regularMarketVolume, currency: meta.currency, exchange: meta.exchangeName}];\n    }\n  } catch(e) {}\n  var priceEl = document.querySelector('[data-testid=\"qsp-price\"]');\n  var titleEl = document.querySelector('title');\n  if (priceEl) {\n    return [{symbol: location.pathname.split('/quote/')[1]?.split('/')[0] || '', name: titleEl ? titleEl.textContent.split('(')[0].trim() : '', price: priceEl.textContent.replace(/,/g,''), change: null, changePercent: null}];\n  }\n  return [{error: 'Could not fetch quote'}];\n})()\n})();",
     "title": "提取数据",
     "into": "result",
     "pos": [

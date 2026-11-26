@@ -1,9 +1,9 @@
 {
  "id": "bw_xiaohongshu_note",
- "version": 1,
+ "version": 2,
  "category": "social",
  "requires_login": true,
- "status": "needs_input",
+ "status": "verified",
  "origin": {
   "source": "BrowserWing builtin-scripts (MIT)",
   "id": "builtin-xiaohongshu-note"
@@ -46,7 +46,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  await new Promise(function(r){ setTimeout(r, 1000); });\n  var title = '', content = '', author = '', likes = '', collects = '', comments = '';\n  var t = document.querySelector('#detail-title, .title, .note-title');\n  if (t) title = t.textContent.trim();\n  var d = document.querySelector('#detail-desc, .desc, .note-desc, [class*=\"note-text\"]');\n  if (d) content = d.textContent.trim();\n  var u = document.querySelector('.username, .author .name, [class*=\"user-name\"]');\n  if (u) author = u.textContent.trim();\n  var interact = document.querySelector('.interact-container, .note-detail .engage-bar, [class*=\"interact\"]');\n  var scope = interact || document;\n  var likeEl = scope.querySelector('.like-wrapper .count, [class*=\"like\"] .count, [data-testid=\"like-count\"]');\n  if (likeEl) likes = likeEl.textContent.trim();\n  var collectEl = scope.querySelector('.collect-wrapper .count, [class*=\"collect\"] .count');\n  if (collectEl) collects = collectEl.textContent.trim();\n  var commentEl = scope.querySelector('.chat-wrapper .count, [class*=\"comment\"] .count');\n  if (commentEl) comments = commentEl.textContent.trim();\n  var tags = [];\n  document.querySelectorAll('a.tag, [class*=\"tag\"] a, a[href*=\"search_result\"]').forEach(function(a) {\n    var txt = a.textContent.trim().replace(/^#/, '');\n    if (txt && tags.indexOf(txt) === -1) tags.push(txt);\n  });\n  return {title: title, author: author, content: content.substring(0, 2000), likes: likes, collects: collects, comments: comments, tags: tags, url: location.href};\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  await new Promise(function(r){ setTimeout(r, 1000); });\n  var title = '', content = '', author = '', likes = '', collects = '', comments = '';\n  var t = document.querySelector('#detail-title, .title, .note-title');\n  if (t) title = t.textContent.trim();\n  var d = document.querySelector('#detail-desc, .desc, .note-desc, [class*=\"note-text\"]');\n  if (d) content = d.textContent.trim();\n  var u = document.querySelector('.username, .author .name, [class*=\"user-name\"]');\n  if (u) author = u.textContent.trim();\n  var interact = document.querySelector('.interact-container, .note-detail .engage-bar, [class*=\"interact\"]');\n  var scope = interact || document;\n  var likeEl = scope.querySelector('.like-wrapper .count, [class*=\"like\"] .count, [data-testid=\"like-count\"]');\n  if (likeEl) likes = likeEl.textContent.trim();\n  var collectEl = scope.querySelector('.collect-wrapper .count, [class*=\"collect\"] .count');\n  if (collectEl) collects = collectEl.textContent.trim();\n  var commentEl = scope.querySelector('.chat-wrapper .count, [class*=\"comment\"] .count');\n  if (commentEl) comments = commentEl.textContent.trim();\n  var tags = [];\n  document.querySelectorAll('a.tag, [class*=\"tag\"] a, a[href*=\"search_result\"]').forEach(function(a) {\n    var txt = a.textContent.trim().replace(/^#/, '');\n    if (txt && tags.indexOf(txt) === -1) tags.push(txt);\n  });\n  return {title: title, author: author, content: content.substring(0, 2000), likes: likes, collects: collects, comments: comments, tags: tags, url: location.href};\n})()\n})();",
     "title": "提取数据",
     "into": "note_detail",
     "pos": [

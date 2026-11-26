@@ -1,6 +1,6 @@
 {
  "id": "bw_cnki_search",
- "version": 1,
+ "version": 2,
  "category": "search",
  "requires_login": false,
  "status": "needs_input",
@@ -46,7 +46,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 40; i++) {\n    if (document.querySelectorAll('.result-table-list tbody tr, #gridTable tbody tr, table tbody tr').length > 0) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var rows = document.querySelectorAll('.result-table-list tbody tr, #gridTable tbody tr, table.result-table tbody tr');\n  var results = [];\n  rows.forEach(function(row) {\n    var tds = row.querySelectorAll('td');\n    if (tds.length < 3) return;\n    var titleEl = row.querySelector('td.name a, td a.fz14, a[href*=\"detail\"]');\n    if (!titleEl) titleEl = tds[1]?.querySelector('a') || tds[0]?.querySelector('a');\n    var title = titleEl ? titleEl.textContent.replace(/\\s+/g,' ').trim().replace(/免费$/,'') : '';\n    if (!title || title.length < 3) return;\n    var url = titleEl ? titleEl.getAttribute('href') : '';\n    if (url && !url.startsWith('http')) url = 'https://kns.cnki.net' + url;\n    var authors = (tds[2]?.textContent || '').replace(/\\s+/g,' ').trim();\n    var journal = (tds[3]?.textContent || '').replace(/\\s+/g,' ').trim();\n    var date = (tds[4]?.textContent || '').replace(/\\s+/g,' ').trim();\n    results.push({rank: results.length+1, title: title, authors: authors, journal: journal, date: date, url: url});\n  });\n  return results.slice(0, 20);\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  for (var i = 0; i < 40; i++) {\n    if (document.querySelectorAll('.result-table-list tbody tr, #gridTable tbody tr, table tbody tr').length > 0) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var rows = document.querySelectorAll('.result-table-list tbody tr, #gridTable tbody tr, table.result-table tbody tr');\n  var results = [];\n  rows.forEach(function(row) {\n    var tds = row.querySelectorAll('td');\n    if (tds.length < 3) return;\n    var titleEl = row.querySelector('td.name a, td a.fz14, a[href*=\"detail\"]');\n    if (!titleEl) titleEl = tds[1]?.querySelector('a') || tds[0]?.querySelector('a');\n    var title = titleEl ? titleEl.textContent.replace(/\\s+/g,' ').trim().replace(/免费$/,'') : '';\n    if (!title || title.length < 3) return;\n    var url = titleEl ? titleEl.getAttribute('href') : '';\n    if (url && !url.startsWith('http')) url = 'https://kns.cnki.net' + url;\n    var authors = (tds[2]?.textContent || '').replace(/\\s+/g,' ').trim();\n    var journal = (tds[3]?.textContent || '').replace(/\\s+/g,' ').trim();\n    var date = (tds[4]?.textContent || '').replace(/\\s+/g,' ').trim();\n    results.push({rank: results.length+1, title: title, authors: authors, journal: journal, date: date, url: url});\n  });\n  return results.slice(0, 20);\n})()\n})();",
     "title": "提取数据",
     "into": "result",
     "pos": [

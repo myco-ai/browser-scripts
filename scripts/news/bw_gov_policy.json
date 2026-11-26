@@ -1,6 +1,6 @@
 {
  "id": "bw_gov_policy",
- "version": 1,
+ "version": 2,
  "category": "news",
  "requires_login": false,
  "status": "failing",
@@ -40,7 +40,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 30; i++) {\n    if (document.querySelectorAll('li a, .news_box a, .list a, .list_item a').length > 5) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var results = [], seen = {};\n  document.querySelectorAll('li').forEach(function(el) {\n    var a = el.querySelector('a');\n    if (!a) return;\n    var title = a.textContent.replace(/\\s+/g,' ').trim();\n    if (!title || title.length < 6 || title.length > 200 || seen[title]) return;\n    seen[title] = true;\n    var url = a.getAttribute('href') || '';\n    if (url && !url.startsWith('http')) url = 'https://www.gov.cn' + url;\n    if (!url.includes('gov.cn')) return;\n    var date = ((el.textContent||'').match(/(\\d{4}[-./]\\d{1,2}[-./]\\d{1,2})/)||[''])[0];\n    results.push({rank: results.length+1, title: title, date: date, url: url});\n  });\n  return results.slice(0, 30);\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  for (var i = 0; i < 30; i++) {\n    if (document.querySelectorAll('li a, .news_box a, .list a, .list_item a').length > 5) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var results = [], seen = {};\n  document.querySelectorAll('li').forEach(function(el) {\n    var a = el.querySelector('a');\n    if (!a) return;\n    var title = a.textContent.replace(/\\s+/g,' ').trim();\n    if (!title || title.length < 6 || title.length > 200 || seen[title]) return;\n    seen[title] = true;\n    var url = a.getAttribute('href') || '';\n    if (url && !url.startsWith('http')) url = 'https://www.gov.cn' + url;\n    if (!url.includes('gov.cn')) return;\n    var date = ((el.textContent||'').match(/(\\d{4}[-./]\\d{1,2}[-./]\\d{1,2})/)||[''])[0];\n    results.push({rank: results.length+1, title: title, date: date, url: url});\n  });\n  return results.slice(0, 30);\n})()\n})();",
     "title": "提取数据",
     "into": "result",
     "pos": [

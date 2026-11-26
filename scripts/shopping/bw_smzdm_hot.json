@@ -1,9 +1,9 @@
 {
  "id": "bw_smzdm_hot",
- "version": 1,
+ "version": 2,
  "category": "shopping",
  "requires_login": false,
- "status": "empty",
+ "status": "verified",
  "origin": {
   "source": "BrowserWing builtin-scripts (MIT)",
   "id": "builtin-smzdm-hot"
@@ -40,7 +40,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 15; i++) {\n    if (document.querySelectorAll('.feed-block, [class*=\"feed-block\"], article, li[class*=\"feed\"]').length > 2) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var items = document.querySelectorAll('.feed-block, [class*=\"feed-block\"], article, li[class*=\"feed\"]');\n  var list = [];\n  items.forEach(function(el, i) {\n    var titleEl = el.querySelector('.feed-block__title a, h5 a, [class*=\"title\"] a, a[class*=\"title\"]');\n    if (!titleEl) titleEl = el.querySelector('a');\n    var priceEl = el.querySelector('.z-highlight, [class*=\"price\"]');\n    var mallEl = el.querySelector('.feed-block__mall, [class*=\"mall\"]');\n    if (titleEl && list.length < 30) {\n      var title = titleEl.textContent.replace(/\\s+/g,' ').trim();\n      if (title.length > 4 && title.length < 200) {\n        list.push({rank: list.length+1, title: title, price: priceEl ? priceEl.textContent.trim() : '', mall: mallEl ? mallEl.textContent.trim() : '', url: titleEl.href || ''});\n      }\n    }\n  });\n  return list;\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  for (var i = 0; i < 15; i++) {\n    if (document.querySelectorAll('.feed-block, [class*=\"feed-block\"], article, li[class*=\"feed\"]').length > 2) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var items = document.querySelectorAll('.feed-block, [class*=\"feed-block\"], article, li[class*=\"feed\"]');\n  var list = [];\n  items.forEach(function(el, i) {\n    var titleEl = el.querySelector('.feed-block__title a, h5 a, [class*=\"title\"] a, a[class*=\"title\"]');\n    if (!titleEl) titleEl = el.querySelector('a');\n    var priceEl = el.querySelector('.z-highlight, [class*=\"price\"]');\n    var mallEl = el.querySelector('.feed-block__mall, [class*=\"mall\"]');\n    if (titleEl && list.length < 30) {\n      var title = titleEl.textContent.replace(/\\s+/g,' ').trim();\n      if (title.length > 4 && title.length < 200) {\n        list.push({rank: list.length+1, title: title, price: priceEl ? priceEl.textContent.trim() : '', mall: mallEl ? mallEl.textContent.trim() : '', url: titleEl.href || ''});\n      }\n    }\n  });\n  return list;\n})()\n})();",
     "title": "提取数据",
     "into": "hot_list",
     "pos": [

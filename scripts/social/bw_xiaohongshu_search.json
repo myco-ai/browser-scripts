@@ -1,6 +1,6 @@
 {
  "id": "bw_xiaohongshu_search",
- "version": 1,
+ "version": 2,
  "category": "social",
  "requires_login": true,
  "status": "needs_input",
@@ -46,7 +46,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  await new Promise(function(r){ setTimeout(r, 2000); });\n  var items = document.querySelectorAll('section.note-item, [class*=\"note-item\"], .feeds-page .note-item');\n  if (!items.length) items = document.querySelectorAll('a[href*=\"/explore/\"]');\n  var list = [], seen = {};\n  items.forEach(function(el, i) {\n    if (i >= 20) return;\n    var titleEl = el.querySelector('.title, .note-title, [class*=\"title\"]');\n    var authorEl = el.querySelector('.author-wrapper .name, .author .name, [class*=\"author\"] .name, [class*=\"nickname\"]');\n    var likesEl = el.querySelector('.like-wrapper .count, [class*=\"like\"] .count, [class*=\"like-count\"]');\n    var linkEl = el.querySelector('a[href*=\"/explore/\"], a[href*=\"/discovery/item/\"]');\n    var title = titleEl ? titleEl.textContent.trim() : '';\n    var href = linkEl ? linkEl.href : (el.querySelector('a') ? el.querySelector('a').href : '');\n    if (!title && el.textContent) title = el.textContent.trim().split('\\n')[0].substring(0, 60);\n    if (title && !seen[title]) {\n      seen[title] = true;\n      list.push({\n        rank: list.length + 1,\n        title: title,\n        author: authorEl ? authorEl.textContent.trim() : '',\n        likes: likesEl ? likesEl.textContent.trim() : '',\n        url: href\n      });\n    }\n  });\n  return list;\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  await new Promise(function(r){ setTimeout(r, 2000); });\n  var items = document.querySelectorAll('section.note-item, [class*=\"note-item\"], .feeds-page .note-item');\n  if (!items.length) items = document.querySelectorAll('a[href*=\"/explore/\"]');\n  var list = [], seen = {};\n  items.forEach(function(el, i) {\n    if (i >= 20) return;\n    var titleEl = el.querySelector('.title, .note-title, [class*=\"title\"]');\n    var authorEl = el.querySelector('.author-wrapper .name, .author .name, [class*=\"author\"] .name, [class*=\"nickname\"]');\n    var likesEl = el.querySelector('.like-wrapper .count, [class*=\"like\"] .count, [class*=\"like-count\"]');\n    var linkEl = el.querySelector('a[href*=\"/explore/\"], a[href*=\"/discovery/item/\"]');\n    var title = titleEl ? titleEl.textContent.trim() : '';\n    var href = linkEl ? linkEl.href : (el.querySelector('a') ? el.querySelector('a').href : '');\n    if (!title && el.textContent) title = el.textContent.trim().split('\\n')[0].substring(0, 60);\n    if (title && !seen[title]) {\n      seen[title] = true;\n      list.push({\n        rank: list.length + 1,\n        title: title,\n        author: authorEl ? authorEl.textContent.trim() : '',\n        likes: likesEl ? likesEl.textContent.trim() : '',\n        url: href\n      });\n    }\n  });\n  return list;\n})()\n})();",
     "title": "提取数据",
     "into": "search_results",
     "pos": [

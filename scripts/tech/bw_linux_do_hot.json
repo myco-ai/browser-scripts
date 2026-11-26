@@ -1,6 +1,6 @@
 {
  "id": "bw_linux_do_hot",
- "version": 1,
+ "version": 2,
  "category": "tech",
  "requires_login": false,
  "status": "empty",
@@ -40,7 +40,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  try {\n    var resp = await fetch('/top.json?per_page=25&period=weekly');\n    var data = await resp.json();\n    var topics = data.topic_list.topics;\n    return topics.map(function(t, i) {\n      return {rank: i+1, title: t.title, replies: t.posts_count - 1, likes: t.like_count, views: t.views, url: 'https://linux.do/t/topic/' + t.id};\n    });\n  } catch(e) {\n    var rows = document.querySelectorAll('tr.topic-list-item');\n    var list = [];\n    rows.forEach(function(row, i) {\n      var a = row.querySelector('.main-link a.title');\n      var replies = row.querySelector('.num.posts span');\n      var views = row.querySelector('.num.views span');\n      if (a) list.push({rank: i+1, title: a.textContent.trim(), replies: replies ? parseInt(replies.textContent) : 0, views: views ? views.textContent.trim() : '', url: 'https://linux.do' + a.getAttribute('href')});\n    });\n    return list.slice(0, 25);\n  }\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  try {\n    var resp = await fetch('/top.json?per_page=25&period=weekly');\n    var data = await resp.json();\n    var topics = data.topic_list.topics;\n    return topics.map(function(t, i) {\n      return {rank: i+1, title: t.title, replies: t.posts_count - 1, likes: t.like_count, views: t.views, url: 'https://linux.do/t/topic/' + t.id};\n    });\n  } catch(e) {\n    var rows = document.querySelectorAll('tr.topic-list-item');\n    var list = [];\n    rows.forEach(function(row, i) {\n      var a = row.querySelector('.main-link a.title');\n      var replies = row.querySelector('.num.posts span');\n      var views = row.querySelector('.num.views span');\n      if (a) list.push({rank: i+1, title: a.textContent.trim(), replies: replies ? parseInt(replies.textContent) : 0, views: views ? views.textContent.trim() : '', url: 'https://linux.do' + a.getAttribute('href')});\n    });\n    return list.slice(0, 25);\n  }\n})()\n})();",
     "title": "提取数据",
     "into": "hot_list",
     "pos": [

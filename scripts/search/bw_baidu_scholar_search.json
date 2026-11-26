@@ -1,6 +1,6 @@
 {
  "id": "bw_baidu_scholar_search",
- "version": 1,
+ "version": 2,
  "category": "search",
  "requires_login": false,
  "status": "needs_input",
@@ -46,7 +46,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 20; i++) {\n    if (document.querySelectorAll('.result').length > 0) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var results = [];\n  document.querySelectorAll('.result').forEach(function(el) {\n    var titleEl = el.querySelector('h3 a, .paper-title a, .t a');\n    var title = titleEl ? titleEl.textContent.replace(/\\s+/g,' ').trim() : '';\n    if (!title) return;\n    var url = titleEl ? titleEl.getAttribute('href') : '';\n    if (url && !url.startsWith('http')) url = 'https://xueshu.baidu.com' + url;\n    var infoText = (el.querySelector('.paper-info')?.textContent || '').replace(/\\s+/g,' ').trim();\n    var year = (infoText.match(/(19|20)\\d{2}/) || [''])[0];\n    var cited = (infoText.match(/被引量[：:]\\s*(\\d+)/) || ['0','0'])[1];\n    var journal = '';\n    var spans = el.querySelectorAll('.paper-info span');\n    spans.forEach(function(span) {\n      var t = span.textContent.trim();\n      if (t.startsWith('《') || t.startsWith('〈')) journal = t.replace(/[《》〈〉]/g,'');\n    });\n    results.push({rank: results.length+1, title: title, journal: journal, year: year, cited: cited, url: url});\n  });\n  return results.slice(0, 20);\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  for (var i = 0; i < 20; i++) {\n    if (document.querySelectorAll('.result').length > 0) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var results = [];\n  document.querySelectorAll('.result').forEach(function(el) {\n    var titleEl = el.querySelector('h3 a, .paper-title a, .t a');\n    var title = titleEl ? titleEl.textContent.replace(/\\s+/g,' ').trim() : '';\n    if (!title) return;\n    var url = titleEl ? titleEl.getAttribute('href') : '';\n    if (url && !url.startsWith('http')) url = 'https://xueshu.baidu.com' + url;\n    var infoText = (el.querySelector('.paper-info')?.textContent || '').replace(/\\s+/g,' ').trim();\n    var year = (infoText.match(/(19|20)\\d{2}/) || [''])[0];\n    var cited = (infoText.match(/被引量[：:]\\s*(\\d+)/) || ['0','0'])[1];\n    var journal = '';\n    var spans = el.querySelectorAll('.paper-info span');\n    spans.forEach(function(span) {\n      var t = span.textContent.trim();\n      if (t.startsWith('《') || t.startsWith('〈')) journal = t.replace(/[《》〈〉]/g,'');\n    });\n    results.push({rank: results.length+1, title: title, journal: journal, year: year, cited: cited, url: url});\n  });\n  return results.slice(0, 20);\n})()\n})();",
     "title": "提取数据",
     "into": "result",
     "pos": [

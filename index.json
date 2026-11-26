@@ -159,19 +159,19 @@
   },
   {
    "id": "bw_barchart_options",
-   "version": 1,
+   "version": 2,
    "name": "Barchart US stock options chain",
    "description": "来自 BrowserWing 内置脚本 barchart-options（MIT）。",
    "category": "finance",
    "tags": [],
    "requires_login": false,
-   "status": "needs_input",
+   "status": "verified",
    "params": [
     "symbol"
    ],
    "steps": 3,
    "file": "scripts/finance/bw_barchart_options.json",
-   "sha256": "6b32753d2269c27ea2e512845d13e5f50e2a0f104ec3e0e075711135fd137fbf"
+   "sha256": "fcb058876530b6d9df31d9d47f6349b78a8a17c835dc802394305950ec136931"
   },
   {
    "id": "bw_binance_gainers",
@@ -259,19 +259,19 @@
   },
   {
    "id": "bw_yahoo_finance_quote",
-   "version": 1,
+   "version": 2,
    "name": "Yahoo Finance stock quote",
    "description": "来自 BrowserWing 内置脚本 yahoo-finance-quote（MIT）。",
    "category": "finance",
    "tags": [],
    "requires_login": false,
-   "status": "needs_input",
+   "status": "verified",
    "params": [
     "symbol"
    ],
    "steps": 3,
    "file": "scripts/finance/bw_yahoo_finance_quote.json",
-   "sha256": "082b4b1fe1717609a5ff90277a7e169961a829c2616a7e23e02b5cbae649bd16"
+   "sha256": "c823e9f838f6f22ef1283267042845ea1dc43832303e8a2071bf267e46edfdfc"
   },
   {
    "id": "bw_boss_recommend",
@@ -373,7 +373,7 @@
   },
   {
    "id": "bw_gov_law",
-   "version": 1,
+   "version": 2,
    "name": "国家法律法规数据库最新",
    "description": "来自 BrowserWing 内置脚本 gov-law（MIT）。",
    "category": "news",
@@ -383,11 +383,11 @@
    "params": [],
    "steps": 3,
    "file": "scripts/news/bw_gov_law.json",
-   "sha256": "b5fdd628fe9343dcc73ac03d9dd626d8e6da47ea603812a4fe775dd4c21e4eb4"
+   "sha256": "5acc3d0b8e8213ae319c38ed4ae23b4a2626126315db48aff186704e545ddc91"
   },
   {
    "id": "bw_gov_policy",
-   "version": 1,
+   "version": 2,
    "name": "国务院最新政策文件",
    "description": "来自 BrowserWing 内置脚本 gov-policy（MIT）。",
    "category": "news",
@@ -397,11 +397,11 @@
    "params": [],
    "steps": 3,
    "file": "scripts/news/bw_gov_policy.json",
-   "sha256": "7b20147b7a342411f7ad859ac7527b763a6a17147b62f45954248fe0ba0518fa"
+   "sha256": "90bc01adf4f66b836806496cc6749cc40e85cc3623689d8fb56162fe08ed5906"
   },
   {
    "id": "bw_reuters_search",
-   "version": 1,
+   "version": 2,
    "name": "Reuters news search",
    "description": "来自 BrowserWing 内置脚本 reuters-search（MIT）。",
    "category": "news",
@@ -413,11 +413,11 @@
    ],
    "steps": 3,
    "file": "scripts/news/bw_reuters_search.json",
-   "sha256": "2868d18b0897a85605c35c94f76eed81b1060ade70b486039fe2daefbf73c800"
+   "sha256": "7c95a2110b871a9b67fb93abada3662a8e85e37676e78fc9b36c1a6f097915de"
   },
   {
    "id": "bw_toutiao_hot",
-   "version": 1,
+   "version": 2,
    "name": "获取今日头条热榜",
    "description": "来自 BrowserWing 内置脚本 toutiao-hot（MIT）。",
    "category": "news",
@@ -427,7 +427,7 @@
    "params": [],
    "steps": 3,
    "file": "scripts/news/bw_toutiao_hot.json",
-   "sha256": "b1023886fad582e6fb5c7e5ab6b4b14c404a39690eebaa43556fcb2451fbd0ef"
+   "sha256": "c16cdf0d5239d40dd0654624a1dec100ea8ab694614dd99e69e0112f57457310"
   },
   {
    "id": "bw_weixin_hot",
@@ -445,7 +445,7 @@
   },
   {
    "id": "bw_ctrip_search",
-   "version": 1,
+   "version": 2,
    "name": "携程目的地/酒店搜索",
    "description": "来自 BrowserWing 内置脚本 ctrip-search（MIT）。",
    "category": "other",
@@ -457,11 +457,11 @@
    ],
    "steps": 3,
    "file": "scripts/other/bw_ctrip_search.json",
-   "sha256": "58a20eefbcc1b14c4dd8e2774166a2250cbd4e478352bfbc1c6250bcb455ad9b"
+   "sha256": "a26f6d762330aaef78f8d272cc54be24aba03516730789a3423a44364716cf1e"
   },
   {
    "id": "bw_jianyu_search",
-   "version": 1,
+   "version": 2,
    "name": "剑鱼招投标公告检索",
    "description": "来自 BrowserWing 内置脚本 jianyu-search（MIT）。",
    "category": "other",
@@ -473,7 +473,7 @@
    ],
    "steps": 3,
    "file": "scripts/other/bw_jianyu_search.json",
-   "sha256": "1ff8a88661e480767f3b693b4c628697e461e314edd8ad68d2994f341c3f7a59"
+   "sha256": "9069d548319e8a258a499a7bb2653dde1b0d0fd3de5d99d48083605e62ee4091"
   },
   {
    "id": "bw_ke_ershoufang",
@@ -549,7 +549,7 @@
   },
   {
    "id": "bw_baidu_scholar_search",
-   "version": 1,
+   "version": 2,
    "name": "百度学术论文检索",
    "description": "来自 BrowserWing 内置脚本 baidu-scholar-search（MIT）。",
    "category": "search",
@@ -561,11 +561,11 @@
    ],
    "steps": 3,
    "file": "scripts/search/bw_baidu_scholar_search.json",
-   "sha256": "0d5930bde2b9df85f6e82488a3e47b04ec156bc96403d84aa1dec5a631c5c0d6"
+   "sha256": "959110ce848fbd60001b394e3495802c2605a69afef7dc05df9a592bf0a0856b"
   },
   {
    "id": "bw_cnki_search",
-   "version": 1,
+   "version": 2,
    "name": "中国知网论文搜索",
    "description": "来自 BrowserWing 内置脚本 cnki-search（MIT）。",
    "category": "search",
@@ -577,7 +577,7 @@
    ],
    "steps": 3,
    "file": "scripts/search/bw_cnki_search.json",
-   "sha256": "599684fffc6260f491dffeca379772c028d0317c1e8d34cd417d20351a6e6d0b"
+   "sha256": "4f8fc5162d9108f5acaba66b6887f5b06c89a89142f6a90a825395aebcb3fe78"
   },
   {
    "id": "bw_google_scholar_search",
@@ -611,7 +611,7 @@
   },
   {
    "id": "bw_wanfang_search",
-   "version": 1,
+   "version": 2,
    "name": "万方数据论文搜索",
    "description": "来自 BrowserWing 内置脚本 wanfang-search（MIT）。",
    "category": "search",
@@ -623,7 +623,7 @@
    ],
    "steps": 3,
    "file": "scripts/search/bw_wanfang_search.json",
-   "sha256": "7e6bed0825ea9a344ffea49ab2fbaad34dded5f3ae5c7af24fb13b63b0acc035"
+   "sha256": "76f67d77084d2c3783795cc9d7c6e3a8e0ff6a2b3e7f9be53f2eac405ebe6609"
   },
   {
    "id": "bw_wikipedia_trending",
@@ -671,17 +671,17 @@
   },
   {
    "id": "bw_smzdm_hot",
-   "version": 1,
+   "version": 2,
    "name": "获取什么值得买热门好价",
    "description": "来自 BrowserWing 内置脚本 smzdm-hot（MIT）。",
    "category": "shopping",
    "tags": [],
    "requires_login": false,
-   "status": "empty",
+   "status": "verified",
    "params": [],
    "steps": 3,
    "file": "scripts/shopping/bw_smzdm_hot.json",
-   "sha256": "02ee9585b6a1628066084df971fca3ed192cd443eb4b3673c5b0d0f69a6575aa"
+   "sha256": "6e1a52bd6e6f217649cd4b25aef2ee65d6e57a336716d365e3ca29bad99301ac"
   },
   {
    "id": "bw_taobao_search",
@@ -757,7 +757,7 @@
   },
   {
    "id": "bw_jike_hot",
-   "version": 1,
+   "version": 2,
    "name": "获取即刻热门动态",
    "description": "来自 BrowserWing 内置脚本 jike-hot（MIT）。需要先在 profile 里登录。",
    "category": "social",
@@ -767,7 +767,7 @@
    "params": [],
    "steps": 3,
    "file": "scripts/social/bw_jike_hot.json",
-   "sha256": "21f70344d833feeb2193141685dbf25fdedebfe6c4e23d670f1f20521befe4f3"
+   "sha256": "03d580390c8ffeaf993de4b1e446f376f29ff8819ae18aac717d00c20ce627b5"
   },
   {
    "id": "bw_reddit_popular",
@@ -813,7 +813,7 @@
   },
   {
    "id": "bw_twitter_search",
-   "version": 1,
+   "version": 2,
    "name": "Search tweets on X/Twitter (login required)",
    "description": "来自 BrowserWing 内置脚本 twitter-search（MIT）。需要先在 profile 里登录。",
    "category": "social",
@@ -825,7 +825,7 @@
    ],
    "steps": 3,
    "file": "scripts/social/bw_twitter_search.json",
-   "sha256": "32e7e0d92bf8acd1f9c5b6e2ae14418dd4f5b47a4991855ad7a961a710ef5dc4"
+   "sha256": "fdc0342ec0697de05251958cc2a8f61fb9423badd0fddcfa16b50fda8a3cea28"
   },
   {
    "id": "bw_twitter_trending",
@@ -887,23 +887,23 @@
   },
   {
    "id": "bw_xiaohongshu_note",
-   "version": 1,
+   "version": 2,
    "name": "获取小红书笔记详情（标题/正文/点赞/收藏/评论）",
    "description": "来自 BrowserWing 内置脚本 xiaohongshu-note（MIT）。需要先在 profile 里登录。",
    "category": "social",
    "tags": [],
    "requires_login": true,
-   "status": "needs_input",
+   "status": "verified",
    "params": [
     "url"
    ],
    "steps": 3,
    "file": "scripts/social/bw_xiaohongshu_note.json",
-   "sha256": "c461d88387e568e91bbba3c88dbdd03e2a0225bfc03b15d8b7b9c129eef784f0"
+   "sha256": "bc4f3e90c496e284206ac5cfc43f2ef2b09a05dc13baa2bf369daf11d33e0c92"
   },
   {
    "id": "bw_xiaohongshu_search",
-   "version": 1,
+   "version": 2,
    "name": "搜索小红书笔记（需要登录）",
    "description": "来自 BrowserWing 内置脚本 xiaohongshu-search（MIT）。需要先在 profile 里登录。",
    "category": "social",
@@ -915,7 +915,7 @@
    ],
    "steps": 3,
    "file": "scripts/social/bw_xiaohongshu_search.json",
-   "sha256": "b884e2991bec08a247ec89b222c212b820174d7da4b0f4cfe4853f0efe2a5bf0"
+   "sha256": "fe7928fffbea626a168159c0e7d7e9ea618cd7d2b5307bc64a853074511b7f25"
   },
   {
    "id": "bw_zhihu_daily",
@@ -1091,7 +1091,7 @@
   },
   {
    "id": "bw_linux_do_hot",
-   "version": 1,
+   "version": 2,
    "name": "获取 Linux.do 热门话题",
    "description": "来自 BrowserWing 内置脚本 linux-do-hot（MIT）。",
    "category": "tech",
@@ -1101,7 +1101,7 @@
    "params": [],
    "steps": 3,
    "file": "scripts/tech/bw_linux_do_hot.json",
-   "sha256": "acd93f6b8a9ac4f3dd31936cd06c86a9f934b668793a886d5c09e37d5521c94b"
+   "sha256": "17daad795f9a679737e63d02792584068191436beb0ddd091eddfef6a2d8ac19"
   },
   {
    "id": "bw_lobsters_hot",
@@ -1119,7 +1119,7 @@
   },
   {
    "id": "bw_nowcoder_hot",
-   "version": 1,
+   "version": 2,
    "name": "获取牛客网热门讨论",
    "description": "来自 BrowserWing 内置脚本 nowcoder-hot（MIT）。",
    "category": "tech",
@@ -1129,7 +1129,7 @@
    "params": [],
    "steps": 3,
    "file": "scripts/tech/bw_nowcoder_hot.json",
-   "sha256": "b6dd403735178b56b3d0a984769a5af0f5e150941722b475a309c9951fbbd8f0"
+   "sha256": "8813a1a8b38adb69db685e9a58253b904734de9470a706137b87ff6bbdc13052"
   },
   {
    "id": "bw_producthunt_hot",
@@ -1161,17 +1161,17 @@
   },
   {
    "id": "bw_v2ex_hot",
-   "version": 1,
+   "version": 2,
    "name": "获取 V2EX 热门主题",
    "description": "来自 BrowserWing 内置脚本 v2ex-hot（MIT）。",
    "category": "tech",
    "tags": [],
    "requires_login": false,
-   "status": "empty",
+   "status": "verified",
    "params": [],
    "steps": 3,
    "file": "scripts/tech/bw_v2ex_hot.json",
-   "sha256": "554e709c7e6171f9d39486ba634f942aff79bf2ff9f4d23255e4e05e4981be03"
+   "sha256": "af431d166b27a11ddce411ab3cf2203ee4755bf0ed3525dc0d2c201820b780fa"
   }
  ]
 }

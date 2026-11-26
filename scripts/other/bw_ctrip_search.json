@@ -1,6 +1,6 @@
 {
  "id": "bw_ctrip_search",
- "version": 1,
+ "version": 2,
  "category": "other",
  "requires_login": false,
  "status": "needs_input",
@@ -46,7 +46,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 20; i++) {\n    if (document.querySelectorAll('[class*=\"hotel-item\"], [class*=\"list-card\"], .hotel_new_list li').length > 0) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var results = [];\n  document.querySelectorAll('[class*=\"hotel-item\"], [class*=\"list-card\"], .hotel_new_list li').forEach(function(el) {\n    var nameEl = el.querySelector('[class*=\"hotel-name\"], [class*=\"name\"], h2');\n    var name = nameEl ? nameEl.textContent.replace(/\\s+/g,' ').trim() : '';\n    if (!name) return;\n    var priceEl = el.querySelector('[class*=\"price\"], [class*=\"Price\"]');\n    var price = priceEl ? priceEl.textContent.replace(/\\s+/g,' ').trim() : '';\n    var scoreEl = el.querySelector('[class*=\"score\"], [class*=\"Score\"]');\n    var score = scoreEl ? scoreEl.textContent.trim() : '';\n    var a = el.querySelector('a');\n    var href = a ? a.getAttribute('href') : '';\n    results.push({rank: results.length+1, name: name, price: price, score: score, url: href});\n  });\n  return results.slice(0, 20);\n})()\n})();",
+    "code": "return (async () => {\nreturn (async function() {\n  for (var i = 0; i < 20; i++) {\n    if (document.querySelectorAll('[class*=\"hotel-item\"], [class*=\"list-card\"], .hotel_new_list li').length > 0) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var results = [];\n  document.querySelectorAll('[class*=\"hotel-item\"], [class*=\"list-card\"], .hotel_new_list li').forEach(function(el) {\n    var nameEl = el.querySelector('[class*=\"hotel-name\"], [class*=\"name\"], h2');\n    var name = nameEl ? nameEl.textContent.replace(/\\s+/g,' ').trim() : '';\n    if (!name) return;\n    var priceEl = el.querySelector('[class*=\"price\"], [class*=\"Price\"]');\n    var price = priceEl ? priceEl.textContent.replace(/\\s+/g,' ').trim() : '';\n    var scoreEl = el.querySelector('[class*=\"score\"], [class*=\"Score\"]');\n    var score = scoreEl ? scoreEl.textContent.trim() : '';\n    var a = el.querySelector('a');\n    var href = a ? a.getAttribute('href') : '';\n    results.push({rank: results.length+1, name: name, price: price, score: score, url: href});\n  });\n  return results.slice(0, 20);\n})()\n})();",
     "title": "提取数据",
     "into": "result",
     "pos": [
