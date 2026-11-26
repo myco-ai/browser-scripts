@@ -3,7 +3,7 @@
  "version": 1,
  "category": "social",
  "requires_login": true,
- "status": "failing",
+ "status": "empty",
  "origin": {
   "source": "BrowserWing builtin-scripts (MIT)",
   "id": "builtin-douyin-hot"

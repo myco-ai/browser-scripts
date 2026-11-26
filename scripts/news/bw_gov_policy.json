@@ -3,7 +3,7 @@
  "version": 2,
  "category": "news",
  "requires_login": false,
- "status": "failing",
+ "status": "empty",
  "origin": {
   "source": "BrowserWing builtin-scripts (MIT)",
   "id": "builtin-gov-policy"

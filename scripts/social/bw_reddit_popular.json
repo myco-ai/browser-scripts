@@ -3,7 +3,7 @@
  "version": 1,
  "category": "social",
  "requires_login": false,
- "status": "failing",
+ "status": "empty",
  "origin": {
   "source": "BrowserWing builtin-scripts (MIT)",
   "id": "builtin-reddit-popular"

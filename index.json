@@ -393,11 +393,11 @@
    "category": "news",
    "tags": [],
    "requires_login": false,
-   "status": "failing",
+   "status": "empty",
    "params": [],
    "steps": 3,
    "file": "scripts/news/bw_gov_policy.json",
-   "sha256": "90bc01adf4f66b836806496cc6749cc40e85cc3623689d8fb56162fe08ed5906"
+   "sha256": "67cb5268476abf0d85d37f6cf27b21c9460d27c1b494e14f41d5dbe4314b4f6c"
   },
   {
    "id": "bw_reuters_search",
@@ -749,11 +749,11 @@
    "category": "social",
    "tags": [],
    "requires_login": true,
-   "status": "failing",
+   "status": "empty",
    "params": [],
    "steps": 3,
    "file": "scripts/social/bw_douyin_hot.json",
-   "sha256": "0cc641eea5ebbadb03d2d11290b750d65b80650b8601dec70276828eb61b3fdb"
+   "sha256": "7ff36605264dd1dc94fb59f75deab496ab13d8cdf594e20931cd96097cb7da4f"
   },
   {
    "id": "bw_jike_hot",
@@ -777,11 +777,11 @@
    "category": "social",
    "tags": [],
    "requires_login": false,
-   "status": "failing",
+   "status": "empty",
    "params": [],
    "steps": 3,
    "file": "scripts/social/bw_reddit_popular.json",
-   "sha256": "6c79d4f28a6c9de51ab104ac8c172cae0bc095de47501ad95449defb76d4550a"
+   "sha256": "de311de0d2a6b7e3f768d1f534d7c8a5da02196bb6e088ff9277ab2fb7f84e13"
   },
   {
    "id": "bw_sinablog_hot",
@@ -939,11 +939,11 @@
    "category": "social",
    "tags": [],
    "requires_login": false,
-   "status": "failing",
+   "status": "empty",
    "params": [],
    "steps": 3,
    "file": "scripts/social/bw_zhihu_hot.json",
-   "sha256": "eb485e85407a0b696a205187d51be0ed6e6036cfba4b3a17663c9ffaa33506e2"
+   "sha256": "f5183e8ad944148f83b0c3d60584f5dacf59f0bfe090268cb0b7ab2763eafb0a"
   },
   {
    "id": "bw_zhihu_search",
@@ -997,11 +997,11 @@
    "category": "tech",
    "tags": [],
    "requires_login": false,
-   "status": "failing",
+   "status": "empty",
    "params": [],
    "steps": 3,
    "file": "scripts/tech/bw_gitee_trending.json",
-   "sha256": "9e9b66d11b96c4e6b35124c9816833396f54c78767a8e71da4421a1df497db10"
+   "sha256": "da1b3cd24158d0400be768c4e7127e5b29979aa8d53368f6ddea1a2229626ea6"
   },
   {
    "id": "bw_github_search",
@@ -1153,11 +1153,11 @@
    "category": "tech",
    "tags": [],
    "requires_login": false,
-   "status": "failing",
+   "status": "empty",
    "params": [],
    "steps": 2,
    "file": "scripts/tech/bw_stackoverflow_hot.json",
-   "sha256": "9905f719da65635a316cc3f75100b5b18d2797eeb8db364f726c8ba836409cfc"
+   "sha256": "9cc11595a7247f5bea84be5c2721396a5d7f83bd80f37cc95a4000c264d21248"
   },
   {
    "id": "bw_v2ex_hot",

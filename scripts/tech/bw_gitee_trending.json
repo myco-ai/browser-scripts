@@ -3,7 +3,7 @@
  "version": 1,
  "category": "tech",
  "requires_login": false,
- "status": "failing",
+ "status": "empty",
  "origin": {
   "source": "BrowserWing builtin-scripts (MIT)",
   "id": "builtin-gitee-trending"
