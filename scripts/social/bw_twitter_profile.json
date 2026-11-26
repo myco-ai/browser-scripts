@@ -1,0 +1,70 @@
+{
+ "id": "bw_twitter_profile",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-twitter-profile",
+  "note": "parameter moved out of JavaScript into the URL"
+ },
+ "name": "Get X/Twitter user profile info (login required)",
+ "description": "来自 BrowserWing 内置脚本 twitter-profile（MIT）。需要先在 profile 里登录。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "username",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://x.com/${username}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\nreturn (async function() {\n  await new Promise(function(r){ setTimeout(r, 1000); });\n  var name = '', bio = '', location = '', website = '', joined = '';\n  var followers = '', following = '', verified = false;\n  var nameEl = document.querySelector('[data-testid=\"UserName\"] span span');\n  if (nameEl) name = nameEl.textContent.trim();\n  var bioEl = document.querySelector('[data-testid=\"UserDescription\"]');\n  if (bioEl) bio = bioEl.textContent.trim();\n  var locEl = document.querySelector('[data-testid=\"UserLocation\"]');\n  if (locEl) location = locEl.textContent.trim();\n  var urlEl = document.querySelector('[data-testid=\"UserUrl\"] a');\n  if (urlEl) website = urlEl.textContent.trim();\n  var joinEl = document.querySelector('[data-testid=\"UserJoinDate\"]');\n  if (joinEl) joined = joinEl.textContent.trim();\n  var badge = document.querySelector('[data-testid=\"UserName\"] svg[data-testid=\"icon-verified\"]');\n  if (badge) verified = true;\n  var links = document.querySelectorAll('a[href*=\"/verified_followers\"], a[href*=\"/followers\"], a[href*=\"/following\"]');\n  links.forEach(function(a) {\n    var text = a.textContent.trim();\n    var href = a.getAttribute('href') || '';\n    if (href.includes('/following')) following = text.replace(/Following.*/, '').trim();\n    else if (href.includes('/followers') || href.includes('/verified_followers')) followers = text.replace(/Follower.*/, '').trim();\n  });\n  return {\n    name: name,\n    username: location.pathname.split(\"/\")[1] || \"\",\n    bio: bio.substring(0, 500),\n    location: location,\n    website: website,\n    joined: joined,\n    followers: followers,\n    following: following,\n    verified: verified,\n    url: location.href\n  };\n})()\n})();",
+    "title": "提取数据",
+    "into": "profile_info",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

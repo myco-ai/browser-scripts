@@ -1,0 +1,70 @@
+{
+ "id": "bw_xiaohongshu_user",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-xiaohongshu-user",
+  "note": "parameter moved out of JavaScript into the URL"
+ },
+ "name": "获取小红书用户主页笔记列表（需要登录）",
+ "description": "来自 BrowserWing 内置脚本 xiaohongshu-user（MIT）。需要先在 profile 里登录。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "user_id",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.xiaohongshu.com/user/profile/${user_id}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\nreturn (async function() {\n  await new Promise(function(r){ setTimeout(r, 1000); });\n  var state = window.__INITIAL_STATE__;\n  if (state && state.user && state.user.notes) {\n    var notes = [];\n    var raw = state.user.notes;\n    if (Array.isArray(raw)) {\n      raw.forEach(function(n, i) {\n        if (i >= 30) return;\n        notes.push({\n          rank: i + 1,\n          id: n.id || n.note_id || '',\n          title: n.display_title || n.title || '',\n          type: n.type === 'video' ? 'video' : 'image',\n          likes: n.liked_count || n.likes || 0,\n          url: 'https://www.xiaohongshu.com/explore/' + (n.id || n.note_id || '')\n        });\n      });\n    }\n    if (notes.length > 0) return notes;\n  }\n  var items = document.querySelectorAll('[class*=\"note-item\"] a, .note-item a, section.note-item a');\n  var list = [], seen = {};\n  items.forEach(function(a, i) {\n    if (i >= 30 || !a.href) return;\n    var title = a.textContent.trim().split('\\n')[0].substring(0, 60);\n    if (title && !seen[a.href]) {\n      seen[a.href] = true;\n      list.push({rank: list.length + 1, title: title, url: a.href});\n    }\n  });\n  return list;\n})()\n})();",
+    "title": "提取数据",
+    "into": "user_notes",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

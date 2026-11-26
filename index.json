@@ -812,6 +812,22 @@
    "sha256": "5af09a24a5bf9f06ef687c62a92fbb032834bd338b502fe01098174cf8c28b42"
   },
   {
+   "id": "bw_twitter_profile",
+   "version": 1,
+   "name": "Get X/Twitter user profile info (login required)",
+   "description": "来自 BrowserWing 内置脚本 twitter-profile（MIT）。需要先在 profile 里登录。",
+   "category": "social",
+   "tags": [],
+   "requires_login": true,
+   "status": "empty",
+   "params": [
+    "username"
+   ],
+   "steps": 3,
+   "file": "scripts/social/bw_twitter_profile.json",
+   "sha256": "6764e9b558814e6a1cccf48fa11de160bb81d11f0d8841ec4c4a37c6201e8a9b"
+  },
+  {
    "id": "bw_twitter_search",
    "version": 2,
    "name": "Search tweets on X/Twitter (login required)",
@@ -916,6 +932,22 @@
    "steps": 3,
    "file": "scripts/social/bw_xiaohongshu_search.json",
    "sha256": "fe7928fffbea626a168159c0e7d7e9ea618cd7d2b5307bc64a853074511b7f25"
+  },
+  {
+   "id": "bw_xiaohongshu_user",
+   "version": 1,
+   "name": "获取小红书用户主页笔记列表（需要登录）",
+   "description": "来自 BrowserWing 内置脚本 xiaohongshu-user（MIT）。需要先在 profile 里登录。",
+   "category": "social",
+   "tags": [],
+   "requires_login": true,
+   "status": "verified",
+   "params": [
+    "user_id"
+   ],
+   "steps": 3,
+   "file": "scripts/social/bw_xiaohongshu_user.json",
+   "sha256": "e375f74f144ad6f32aa6e446b8f107aed7a5a57e99268e4e16aac0eeefdb8452"
   },
   {
    "id": "bw_zhihu_daily",
