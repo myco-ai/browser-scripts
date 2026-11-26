@@ -1,6 +1,6 @@
 {
  "id": "bw_douban_movie_hot",
- "version": 1,
+ "version": 2,
  "category": "entertainment",
  "requires_login": false,
  "status": "verified",
@@ -40,7 +40,7 @@
    {
     "id": "n3",
     "type": "js",
-    "code": "const items = document.querySelectorAll('.item');\nconst list = [];\nitems.forEach((el, i) => {\n  const titleEl = el.querySelector('.title a, .pl2 a');\n  const ratingEl = el.querySelector('.rating_nums');\n  const imgEl = el.querySelector('img');\n  if (titleEl) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim().replace(/\\\\s+/g, ' '),\n      rating: ratingEl ? ratingEl.textContent.trim() : '',\n      url: titleEl.href || '',\n      cover: imgEl ? imgEl.src : '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "code": "const items = document.querySelectorAll('.item');\nconst list = [];\nitems.forEach((el, i) => {\n  const titleEl = el.querySelector('.title a, .pl2 a');\n  const ratingEl = el.querySelector('.rating_nums');\n  const imgEl = el.querySelector('img');\n  if (titleEl) {\n    // \"Title\\n   / Other title / ...\": the first name, then the others.\n    const names = titleEl.textContent.split('/').map(s => s.replace(/\\s+/g, ' ').trim()).filter(Boolean);\n    list.push({\n      rank: i + 1,\n      title: names[0] || '',\n      other_titles: names.slice(1).join(' / '),\n      rating: ratingEl ? ratingEl.textContent.trim() : '',\n      url: titleEl.href || '',\n      cover: imgEl ? imgEl.src : '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
     "title": "提取数据",
     "into": "hot_list",
     "pos": [

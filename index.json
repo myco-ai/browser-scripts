@@ -31,7 +31,7 @@
   },
   {
    "id": "bw_douban_movie_hot",
-   "version": 1,
+   "version": 2,
    "name": "获取豆瓣热门电影",
    "description": "来自 BrowserWing 内置脚本 douban-movie-hot（MIT）。",
    "category": "entertainment",
@@ -41,7 +41,7 @@
    "params": [],
    "steps": 3,
    "file": "scripts/entertainment/bw_douban_movie_hot.json",
-   "sha256": "d76e288950d3f465e6297fe8b197df536d0c32c1de386f3109bd15ed50fdd7e4"
+   "sha256": "5c56c349f168251f3ac2986fea9c779bc125bba28f5f4119ed7de465073fae86"
   },
   {
    "id": "bw_douban_search",
