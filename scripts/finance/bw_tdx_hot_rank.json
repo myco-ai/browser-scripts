@@ -1,0 +1,63 @@
+{
+ "id": "bw_tdx_hot_rank",
+ "version": 1,
+ "category": "finance",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-tdx-hot-rank"
+ },
+ "name": "通达信热搜排行榜",
+ "description": "来自 BrowserWing 内置脚本 tdx-hot-rank（MIT）。",
+ "start_url": "https://pul.tdx.com.cn/site/app/gzhbd/tdx-topsearch/page-main.html?pageName=page_topsearch&tabClickIndex=0&subtabIndex=0",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://pul.tdx.com.cn/site/app/gzhbd/tdx-topsearch/page-main.html?pageName=page_topsearch&tabClickIndex=0&subtabIndex=0",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var cells = document.querySelectorAll('div.top-cell[data-code]');\nvar results = [], seen = {};\ncells.forEach(function(cell, idx) {\n  var symbol = cell.getAttribute('data-code') || '';\n  var name = cell.getAttribute('data-name') || '';\n  if (!symbol || !name || seen[symbol]) return;\n  seen[symbol] = true;\n  var changeEl = cell.querySelector('div.top-zf');\n  var heatEl = cell.querySelector('div.hotN');\n  results.push({rank: idx+1, symbol: symbol, name: name, change: changeEl ? changeEl.textContent.trim() : '', heat: heatEl ? heatEl.textContent.trim() : ''});\n});\nreturn results.slice(0, 30);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "bw_wanfang_search",
+ "version": 1,
+ "category": "search",
+ "requires_login": false,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-wanfang-search"
+ },
+ "name": "万方数据论文搜索",
+ "description": "来自 BrowserWing 内置脚本 wanfang-search（MIT）。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "query",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://s.wanfangdata.com.cn/paper?q=${query}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 30; i++) {\n    if (document.querySelectorAll('span.title').length > 0) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var results = [];\n  document.querySelectorAll('span.title').forEach(function(titleSpan) {\n    var title = titleSpan.textContent.replace(/\\s+/g,' ').trim();\n    if (!title || title.length < 3) return;\n    var container = titleSpan.parentElement;\n    for (var i = 0; i < 6; i++) {\n      if (!container?.parentElement || container.parentElement.tagName === 'BODY') break;\n      if (container.querySelectorAll('span.title').length >= 1) break;\n      container = container.parentElement;\n    }\n    var id = (container.querySelector('span.title-id-hidden')?.textContent || '').trim();\n    var url = id ? 'https://d.wanfangdata.com.cn/' + id : '';\n    var authors = Array.from(container.querySelectorAll('span.authors')).map(function(s){return s.textContent.trim();}).filter(Boolean).join(', ').slice(0,80);\n    var type = (container.querySelector('span.essay-type')?.textContent || '').trim();\n    var source = (container.querySelector('span.periodical, span.source')?.textContent || '').trim();\n    var year = (container.querySelector('span.year, span.date')?.textContent || '').trim();\n    if (!year) year = ((container.textContent||'').match(/(19|20)\\d{2}/) || [''])[0];\n    results.push({rank: results.length+1, title: title, authors: authors, source: source, year: year, type: type, url: url});\n  });\n  return results.slice(0, 20);\n})()\n})();",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

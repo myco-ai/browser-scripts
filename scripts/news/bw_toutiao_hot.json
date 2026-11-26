@@ -1,0 +1,63 @@
+{
+ "id": "bw_toutiao_hot",
+ "version": 1,
+ "category": "news",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-toutiao-hot"
+ },
+ "name": "获取今日头条热榜",
+ "description": "来自 BrowserWing 内置脚本 toutiao-hot（MIT）。",
+ "start_url": "https://www.toutiao.com",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.toutiao.com",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  try {\n    var resp = await fetch('/hot-event/hot-board/?origin=toutiao_pc');\n    var data = await resp.json();\n    if (data && data.data && data.data.length > 0) {\n      return data.data.map(function(item, i) {\n        return {rank: i+1, title: item.Title || '', heat: item.HotValue || 0, url: item.Url || ''};\n      }).filter(function(item) { return item.title; }).slice(0, 50);\n    }\n    if (data && data.fixed_top_data) {\n      return data.fixed_top_data.map(function(item, i) {\n        return {rank: i+1, title: item.Title || '', heat: item.HotValue || 0, url: item.Url || ''};\n      }).slice(0, 5);\n    }\n  } catch(e) {}\n  var items = document.querySelectorAll('[class*=\"hot\"] a, a[href*=\"/trending/\"]');\n  var seen = {}, list = [];\n  items.forEach(function(el) {\n    var title = el.textContent.trim();\n    var href = el.href || '';\n    if (title && title.length > 2 && title.length < 80 && !seen[title]) {\n      seen[title] = true;\n      list.push({rank: list.length+1, title: title, url: href});\n    }\n  });\n  return list.slice(0, 30);\n})()\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

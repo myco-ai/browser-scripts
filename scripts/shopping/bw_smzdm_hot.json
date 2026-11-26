@@ -1,0 +1,63 @@
+{
+ "id": "bw_smzdm_hot",
+ "version": 1,
+ "category": "shopping",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-smzdm-hot"
+ },
+ "name": "获取什么值得买热门好价",
+ "description": "来自 BrowserWing 内置脚本 smzdm-hot（MIT）。",
+ "start_url": "https://www.smzdm.com/jingxuan/",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.smzdm.com/jingxuan/",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 15; i++) {\n    if (document.querySelectorAll('.feed-block, [class*=\"feed-block\"], article, li[class*=\"feed\"]').length > 2) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var items = document.querySelectorAll('.feed-block, [class*=\"feed-block\"], article, li[class*=\"feed\"]');\n  var list = [];\n  items.forEach(function(el, i) {\n    var titleEl = el.querySelector('.feed-block__title a, h5 a, [class*=\"title\"] a, a[class*=\"title\"]');\n    if (!titleEl) titleEl = el.querySelector('a');\n    var priceEl = el.querySelector('.z-highlight, [class*=\"price\"]');\n    var mallEl = el.querySelector('.feed-block__mall, [class*=\"mall\"]');\n    if (titleEl && list.length < 30) {\n      var title = titleEl.textContent.replace(/\\s+/g,' ').trim();\n      if (title.length > 4 && title.length < 200) {\n        list.push({rank: list.length+1, title: title, price: priceEl ? priceEl.textContent.trim() : '', mall: mallEl ? mallEl.textContent.trim() : '', url: titleEl.href || ''});\n      }\n    }\n  });\n  return list;\n})()\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "bw_xiaohongshu_search",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-xiaohongshu-search"
+ },
+ "name": "搜索小红书笔记（需要登录）",
+ "description": "来自 BrowserWing 内置脚本 xiaohongshu-search（MIT）。需要先在 profile 里登录。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "keyword",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.xiaohongshu.com/search_result?keyword=${keyword}&source=web_search_result_notes",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  await new Promise(function(r){ setTimeout(r, 2000); });\n  var items = document.querySelectorAll('section.note-item, [class*=\"note-item\"], .feeds-page .note-item');\n  if (!items.length) items = document.querySelectorAll('a[href*=\"/explore/\"]');\n  var list = [], seen = {};\n  items.forEach(function(el, i) {\n    if (i >= 20) return;\n    var titleEl = el.querySelector('.title, .note-title, [class*=\"title\"]');\n    var authorEl = el.querySelector('.author-wrapper .name, .author .name, [class*=\"author\"] .name, [class*=\"nickname\"]');\n    var likesEl = el.querySelector('.like-wrapper .count, [class*=\"like\"] .count, [class*=\"like-count\"]');\n    var linkEl = el.querySelector('a[href*=\"/explore/\"], a[href*=\"/discovery/item/\"]');\n    var title = titleEl ? titleEl.textContent.trim() : '';\n    var href = linkEl ? linkEl.href : (el.querySelector('a') ? el.querySelector('a').href : '');\n    if (!title && el.textContent) title = el.textContent.trim().split('\\n')[0].substring(0, 60);\n    if (title && !seen[title]) {\n      seen[title] = true;\n      list.push({\n        rank: list.length + 1,\n        title: title,\n        author: authorEl ? authorEl.textContent.trim() : '',\n        likes: likesEl ? likesEl.textContent.trim() : '',\n        url: href\n      });\n    }\n  });\n  return list;\n})()\n})();",
+    "title": "提取数据",
+    "into": "search_results",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

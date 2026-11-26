@@ -1,0 +1,63 @@
+{
+ "id": "bw_weread_ranking",
+ "version": 1,
+ "category": "reading",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-weread-ranking"
+ },
+ "name": "获取微信读书飙升榜",
+ "description": "来自 BrowserWing 内置脚本 weread-ranking（MIT）。",
+ "start_url": "https://weread.qq.com/web/category/rising",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://weread.qq.com/web/category/rising",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('.book_item, [class*=\"bookItem\"], .wr_bookList_item');\nvar list = [];\nitems.forEach(function(el, i) {\n  var t = el.querySelector('.book_title, [class*=\"bookTitle\"], .wr_bookList_item_title');\n  var a = el.querySelector('.book_author, [class*=\"bookAuthor\"], .wr_bookList_item_author');\n  var link = el.querySelector('a');\n  if (t && list.length < 30) list.push({rank: list.length+1, title: t.textContent.trim(), author: a ? a.textContent.trim() : '', url: link ? link.href : ''});\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

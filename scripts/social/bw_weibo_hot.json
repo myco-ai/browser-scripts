@@ -1,0 +1,63 @@
+{
+ "id": "bw_weibo_hot",
+ "version": 1,
+ "category": "social",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-weibo-hot"
+ },
+ "name": "获取微博热搜榜",
+ "description": "来自 BrowserWing 内置脚本 weibo-hot（MIT）。",
+ "start_url": "https://weibo.com",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://weibo.com",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\nvar resp = await fetch('https://weibo.com/ajax/side/hotSearch');\nif (!resp.ok) {\n  return JSON.stringify([]);\n}\nvar json = await resp.json();\nvar realtime = (json.data && json.data.realtime) || [];\nreturn JSON.stringify(realtime.slice(0, 30).map(function(v, i) {\n  return {\n    rank: i + 1,\n    title: v.note || v.word,\n    heat: v.num,\n    category: v.category || '',\n    url: 'https://s.weibo.com/weibo?q=' + encodeURIComponent('#' + (v.note || v.word) + '#')\n  };\n}));\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

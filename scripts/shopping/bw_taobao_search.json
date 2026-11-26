@@ -1,0 +1,69 @@
+{
+ "id": "bw_taobao_search",
+ "version": 1,
+ "category": "shopping",
+ "requires_login": true,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-taobao-search"
+ },
+ "name": "淘宝商品搜索（需要登录）",
+ "description": "来自 BrowserWing 内置脚本 taobao-search（MIT）。需要先在 profile 里登录。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "keyword",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://s.taobao.com/search?q=${keyword}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('[class*=\"Card--\"], [class*=\"item\"], .item');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('[class*=\"Title\"], .title, a span');\n  var priceEl = el.querySelector('[class*=\"price\"], .price, [class*=\"Price\"]');\n  var shopEl = el.querySelector('[class*=\"shop\"], [class*=\"Store\"]');\n  var linkEl = el.querySelector('a[href*=\"item.taobao\"], a[href*=\"detail.tmall\"]');\n  if (titleEl && titleEl.textContent.trim() && i < 20) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      price: priceEl ? priceEl.textContent.trim() : '',\n      shop: shopEl ? shopEl.textContent.trim() : '',\n      url: linkEl ? linkEl.href : '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "search_results",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

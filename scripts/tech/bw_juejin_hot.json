@@ -1,0 +1,63 @@
+{
+ "id": "bw_juejin_hot",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-juejin-hot"
+ },
+ "name": "获取掘金热门文章",
+ "description": "来自 BrowserWing 内置脚本 juejin-hot（MIT）。",
+ "start_url": "https://juejin.cn/hot/articles",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://juejin.cn/hot/articles",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('.hot-list-item, [class*=\"HotList\"], [class*=\"hot-item\"]');\nif (!items.length) items = document.querySelectorAll('a[href*=\"/post/\"]');\nvar seen = {};\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('.article-title, [class*=\"title\"], .hot-list-item-title');\n  var hotEl = el.querySelector('[class*=\"hot\"], [class*=\"count\"]');\n  var linkEl = el.querySelector('a[href*=\"/post/\"]') || (el.tagName === 'A' ? el : null);\n  var title = titleEl ? titleEl.textContent.trim() : (el.textContent || '').trim().slice(0, 60);\n  if (title && !seen[title]) {\n    seen[title] = true;\n    list.push({\n      rank: list.length + 1,\n      title: title,\n      hot: hotEl ? hotEl.textContent.trim() : '',\n      url: linkEl ? linkEl.href : '',\n    });\n  }\n});\nreturn JSON.stringify(list.slice(0, 30));",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

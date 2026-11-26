@@ -1,0 +1,63 @@
+{
+ "id": "bw_boss_recommend",
+ "version": 1,
+ "category": "jobs",
+ "requires_login": true,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-boss-recommend"
+ },
+ "name": "获取 Boss 直聘推荐职位（需要登录）",
+ "description": "来自 BrowserWing 内置脚本 boss-recommend（MIT）。需要先在 profile 里登录。",
+ "start_url": "https://www.zhipin.com/web/geek/job-recommend",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.zhipin.com/web/geek/job-recommend",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('.job-card-wrap, [class*=\"job-card\"], li.job-card');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('.job-name, [class*=\"job-name\"], [class*=\"title\"]');\n  var companyEl = el.querySelector('.company-name, [class*=\"company\"]');\n  var salaryEl = el.querySelector('.salary, [class*=\"salary\"]');\n  var areaEl = el.querySelector('.job-area, [class*=\"area\"]');\n  var linkEl = el.querySelector('a[href*=\"/job_detail/\"]');\n  if (titleEl) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      company: companyEl ? companyEl.textContent.trim() : '',\n      salary: salaryEl ? salaryEl.textContent.trim() : '',\n      area: areaEl ? areaEl.textContent.trim() : '',\n      url: linkEl ? linkEl.href : '',\n    });\n  }\n});\nreturn JSON.stringify(list.slice(0, 30));",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

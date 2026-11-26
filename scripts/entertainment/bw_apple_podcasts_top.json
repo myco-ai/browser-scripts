@@ -1,0 +1,63 @@
+{
+ "id": "bw_apple_podcasts_top",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-apple-podcasts-top"
+ },
+ "name": "Apple Podcasts top chart",
+ "description": "来自 BrowserWing 内置脚本 apple-podcasts-top（MIT）。",
+ "start_url": "https://rss.marketingtools.apple.com/api/v2/us/podcasts/top/25/podcasts.json",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://rss.marketingtools.apple.com/api/v2/us/podcasts/top/25/podcasts.json",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "try {\n  var text = document.body?.innerText || document.querySelector('pre')?.textContent || '';\n  var data = JSON.parse(text);\n  var results = (data?.feed?.results || []).map(function(p, i) {\n    return {rank: i+1, title: p.name, author: p.artistName, id: p.id, url: p.url || ''};\n  });\n  return results.slice(0, 25);\n} catch(e) { return [{error: 'Failed to parse podcast data'}]; }",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

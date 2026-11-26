@@ -1,0 +1,63 @@
+{
+ "id": "bw_v2ex_hot",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-v2ex-hot"
+ },
+ "name": "获取 V2EX 热门主题",
+ "description": "来自 BrowserWing 内置脚本 v2ex-hot（MIT）。",
+ "start_url": "https://www.v2ex.com",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.v2ex.com",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  try {\n    var resp = await fetch('/api/topics/hot.json');\n    var data = await resp.json();\n    return data.map(function(t, i) {\n      return {rank: i+1, title: t.title, node: t.node ? t.node.title : '', replies: t.replies, url: t.url};\n    });\n  } catch(e) {\n    var items = document.querySelectorAll('.cell.item');\n    var list = [];\n    items.forEach(function(el, i) {\n      var a = el.querySelector('.item_title a');\n      var node = el.querySelector('.node');\n      if (a) list.push({rank: i+1, title: a.textContent.trim(), node: node ? node.textContent.trim() : '', url: 'https://www.v2ex.com' + a.getAttribute('href')});\n    });\n    return list.slice(0, 30);\n  }\n})()\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "bw_hupu_hot",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-hupu-hot"
+ },
+ "name": "获取虎扑热帖",
+ "description": "来自 BrowserWing 内置脚本 hupu-hot（MIT）。",
+ "start_url": "https://bbs.hupu.com",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://bbs.hupu.com",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var html = document.documentElement.outerHTML;\nvar regex = /<a[^>]*href=\"\\/(\\d{7,})\\.html\"[^>]*>(?:<[^>]*>)*([^<]+)/g;\nvar list = [];\nvar match;\nvar seen = {};\nwhile ((match = regex.exec(html)) !== null) {\n  var tid = match[1];\n  var title = match[2].trim();\n  if (!title || seen[tid]) continue;\n  seen[tid] = true;\n  list.push({\n    rank: list.length + 1,\n    title: title,\n    url: 'https://bbs.hupu.com/' + tid + '.html',\n  });\n}\nreturn JSON.stringify(list.slice(0, 30));",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "bw_bilibili_hot",
+ "version": 1,
+ "category": "social",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-bilibili-hot"
+ },
+ "name": "获取 B 站热门视频排行榜",
+ "description": "来自 BrowserWing 内置脚本 bilibili-hot（MIT）。",
+ "start_url": "https://www.bilibili.com/v/popular/rank/all",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.bilibili.com/v/popular/rank/all",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('.rank-item, .rank-list .item, li.rank-item');\nif (!items.length) items = document.querySelectorAll('[class*=\"rank-item\"], [class*=\"video-card\"]');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('.title, .info a, [class*=\"title\"]');\n  var linkEl = el.querySelector('a[href*=\"/video/\"]') || (titleEl && titleEl.closest('a'));\n  var playEl = el.querySelector('[class*=\"play\"], [class*=\"view\"], .detail-state .data-box');\n  var authorEl = el.querySelector('[class*=\"author\"], [class*=\"up-name\"], .detail-state .data-box:nth-child(2)');\n  if (titleEl) {\n    var href = linkEl ? linkEl.href : '';\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      url: href,\n      play: playEl ? playEl.textContent.trim() : '',\n      author: authorEl ? authorEl.textContent.trim() : ''\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

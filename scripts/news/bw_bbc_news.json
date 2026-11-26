@@ -1,0 +1,63 @@
+{
+ "id": "bw_bbc_news",
+ "version": 1,
+ "category": "news",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-bbc-news"
+ },
+ "name": "Get BBC News top stories",
+ "description": "来自 BrowserWing 内置脚本 bbc-news（MIT）。",
+ "start_url": "https://www.bbc.com/news",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.bbc.com/news",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('[data-testid=\"edinburgh-card\"], .gs-c-promo, article');\nvar list = [];\nitems.forEach(function(el, i) {\n  var t = el.querySelector('h2, h3, [data-testid=\"card-headline\"]');\n  var a = el.querySelector('a');\n  if (t && list.length < 20) list.push({rank: list.length+1, title: t.textContent.trim(), url: a ? a.href : ''});\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

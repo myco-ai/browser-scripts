@@ -1,0 +1,63 @@
+{
+ "id": "bw_jike_hot",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-jike-hot"
+ },
+ "name": "获取即刻热门动态",
+ "description": "来自 BrowserWing 内置脚本 jike-hot（MIT）。需要先在 profile 里登录。",
+ "start_url": "https://web.okjike.com/",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://web.okjike.com/",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 20; i++) {\n    var cards = document.querySelectorAll('[class*=\"MessageCard\"], [class*=\"message-card\"], [class*=\"feed-item\"], [class*=\"feedItem\"], article');\n    if (cards.length > 2) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var items = document.querySelectorAll('[class*=\"MessageCard\"], [class*=\"message-card\"], [class*=\"feed-item\"], [class*=\"feedItem\"], article');\n  var list = [];\n  items.forEach(function(el) {\n    var author = el.querySelector('[class*=\"username\"], [class*=\"UserName\"], [class*=\"displayName\"], [class*=\"nickName\"]');\n    var text = el.querySelector('[class*=\"content\"], [class*=\"text\"], [class*=\"body\"] p, p');\n    if (text && list.length < 20) {\n      var txt = text.textContent.replace(/\\s+/g,' ').trim().substring(0, 200);\n      if (txt.length > 5) list.push({rank: list.length+1, author: author ? author.textContent.trim() : '', text: txt});\n    }\n  });\n  return list;\n})()\n})();",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

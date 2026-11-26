@@ -1,0 +1,69 @@
+{
+ "id": "bw_barchart_options",
+ "version": 1,
+ "category": "finance",
+ "requires_login": false,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-barchart-options"
+ },
+ "name": "Barchart US stock options chain",
+ "description": "来自 BrowserWing 内置脚本 barchart-options（MIT）。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "symbol",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.barchart.com/stocks/quotes/${symbol}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  var sym = location.pathname.split('/quotes/')[1]?.split('/')[0] || '';\n  var csrf = document.querySelector('meta[name=\"csrf-token\"]')?.content || '';\n  try {\n    var fields = 'strikePrice,bidPrice,askPrice,lastPrice,priceChange,volume,openInterest,volatility,delta,gamma,theta,vega,expirationDate,optionType,percentFromLast';\n    var url = '/proxies/core-api/v1/options/chain?symbol=' + encodeURIComponent(sym) + '&fields=' + fields + '&raw=1';\n    var resp = await fetch(url, {credentials:'include', headers:{'X-CSRF-TOKEN': csrf}});\n    if (resp.ok) {\n      var d = await resp.json();\n      var items = (d?.data || []).filter(function(i){return ((i.raw||i).optionType||'').toLowerCase()==='call';});\n      items.sort(function(a,b){return Math.abs((a.raw||a).percentFromLast||999)-Math.abs((b.raw||b).percentFromLast||999);});\n      return items.slice(0,20).map(function(i){var r=i.raw||i;return {strike:r.strikePrice,bid:r.bidPrice,ask:r.askPrice,last:r.lastPrice,volume:r.volume,openInterest:r.openInterest,iv:r.volatility,delta:r.delta,expiration:r.expirationDate};});\n    }\n  } catch(e) {}\n  return [];\n})()\n})();",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

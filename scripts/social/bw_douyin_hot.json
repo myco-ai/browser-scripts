@@ -1,0 +1,63 @@
+{
+ "id": "bw_douyin_hot",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "failing",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-douyin-hot"
+ },
+ "name": "获取抖音热搜榜（需要登录抖音）",
+ "description": "来自 BrowserWing 内置脚本 douyin-hot（MIT）。需要先在 profile 里登录。",
+ "start_url": "https://www.douyin.com/hot",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.douyin.com/hot",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('[class*=\"hot-list\"] li, [class*=\"HotBoardList\"] li, .trending-item');\nif (!items.length) items = document.querySelectorAll('ul li a[href*=\"/hot/\"]');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('[class*=\"title\"], span, a');\n  var hotEl = el.querySelector('[class*=\"hot\"], [class*=\"count\"]');\n  if (titleEl && titleEl.textContent.trim()) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      heat: hotEl ? hotEl.textContent.trim() : ''\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "id": "bw_twitter_search",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-twitter-search"
+ },
+ "name": "Search tweets on X/Twitter (login required)",
+ "description": "来自 BrowserWing 内置脚本 twitter-search（MIT）。需要先在 profile 里登录。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "query",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://x.com/search?q=${query}&src=typed_query&f=top",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  await new Promise(function(r){ setTimeout(r, 2000); });\n  var articles = document.querySelectorAll('article[data-testid=\"tweet\"]');\n  var list = [];\n  articles.forEach(function(el, i) {\n    if (i >= 20) return;\n    var userEl = el.querySelector('[data-testid=\"User-Name\"]');\n    var textEl = el.querySelector('[data-testid=\"tweetText\"]');\n    var timeEl = el.querySelector('time');\n    var linkEl = el.querySelector('a[href*=\"/status/\"]');\n    var author = '', handle = '';\n    if (userEl) {\n      var spans = userEl.querySelectorAll('span');\n      for (var s = 0; s < spans.length; s++) {\n        var t = spans[s].textContent.trim();\n        if (t.startsWith('@')) handle = t;\n        else if (t && !author && t !== '·' && !t.match(/^\\d/)) author = t;\n      }\n    }\n    var replyEl = el.querySelector('[data-testid=\"reply\"] span, [data-testid=\"reply\"] [dir]');\n    var retweetEl = el.querySelector('[data-testid=\"retweet\"] span, [data-testid=\"retweet\"] [dir]');\n    var likeEl = el.querySelector('[data-testid=\"like\"] span, [data-testid=\"like\"] [dir]');\n    list.push({\n      rank: i + 1,\n      author: author,\n      handle: handle,\n      text: textEl ? textEl.textContent.trim().substring(0, 280) : '',\n      time: timeEl ? timeEl.getAttribute('datetime') : '',\n      replies: replyEl ? replyEl.textContent.trim() : '0',\n      retweets: retweetEl ? retweetEl.textContent.trim() : '0',\n      likes: likeEl ? likeEl.textContent.trim() : '0',\n      url: linkEl ? 'https://x.com' + linkEl.getAttribute('href') : ''\n    });\n  });\n  return list;\n})()\n})();",
+    "title": "提取数据",
+    "into": "search_results",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

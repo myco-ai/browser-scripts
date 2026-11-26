@@ -1,0 +1,69 @@
+{
+ "id": "bw_jd_search",
+ "version": 1,
+ "category": "shopping",
+ "requires_login": true,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-jd-search"
+ },
+ "name": "京东商品搜索（需要登录以查看价格）",
+ "description": "来自 BrowserWing 内置脚本 jd-search（MIT）。需要先在 profile 里登录。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "keyword",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://search.jd.com/Search?keyword=${keyword}&enc=utf-8",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('.gl-item, li.gl-item, [class*=\"gl-item\"]');\nif (!items.length) items = document.querySelectorAll('#J_goodsList li');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('.p-name a em, .p-name a, [class*=\"p-name\"]');\n  var priceEl = el.querySelector('.p-price i, .p-price strong, [class*=\"p-price\"]');\n  var shopEl = el.querySelector('.p-shop a, [class*=\"p-shop\"]');\n  var linkEl = el.querySelector('a[href*=\"item.jd.com\"]');\n  if (titleEl && i < 20) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      price: priceEl ? priceEl.textContent.trim() : '',\n      shop: shopEl ? shopEl.textContent.trim() : '',\n      url: linkEl ? (linkEl.href.startsWith('//') ? 'https:' + linkEl.href : linkEl.href) : '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "search_results",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

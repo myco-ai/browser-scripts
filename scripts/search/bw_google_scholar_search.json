@@ -1,0 +1,69 @@
+{
+ "id": "bw_google_scholar_search",
+ "version": 1,
+ "category": "search",
+ "requires_login": false,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-google-scholar-search"
+ },
+ "name": "Google Scholar paper search",
+ "description": "来自 BrowserWing 内置脚本 google-scholar-search（MIT）。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "query",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://scholar.google.com/scholar?hl=en&q=${query}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('.gs_r.gs_or.gs_scl, .gs_ri');\nvar results = [];\nitems.forEach(function(el) {\n  var container = el.querySelector('.gs_ri') || el;\n  var titleEl = container.querySelector('.gs_rt a, h3 a');\n  var title = titleEl ? titleEl.textContent.replace(/\\s+/g,' ').trim() : '';\n  if (!title) return;\n  var url = titleEl ? titleEl.getAttribute('href') : '';\n  var infoLine = (container.querySelector('.gs_a')?.textContent || '').replace(/\\s+/g,' ').trim();\n  var parts = infoLine.split(' - ');\n  var authors = (parts[0] || '').trim();\n  var sourceParts = (parts[1] || '').split(',');\n  var source = sourceParts.slice(0,-1).join(',').trim() || sourceParts[0]?.trim() || '';\n  var year = (infoLine.match(/(19|20)\\d{2}/) || [''])[0];\n  var citedText = (container.querySelector('.gs_fl a[href*=\"cites\"]')?.textContent || '');\n  var cited = (citedText.match(/(\\d+)/) || ['0','0'])[1];\n  results.push({rank: results.length+1, title: title, authors: authors.slice(0,80), source: source.slice(0,60), year: year, cited: cited, url: url});\n});\nreturn results.slice(0, 20);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

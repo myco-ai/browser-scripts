@@ -1,0 +1,63 @@
+{
+ "id": "bw_tiktok_explore",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-tiktok-explore"
+ },
+ "name": "TikTok Explore trending videos",
+ "description": "来自 BrowserWing 内置脚本 tiktok-explore（MIT）。",
+ "start_url": "https://www.tiktok.com/explore",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.tiktok.com/explore",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var cards = document.querySelectorAll('[data-e2e=\"explore-item\"], [class*=\"DivItemContainer\"], [class*=\"video-feed-item\"]');\nvar results = [];\ncards.forEach(function(card, idx) {\n  var a = card.querySelector('a[href*=\"/video/\"]') || card.querySelector('a');\n  var desc = card.querySelector('[data-e2e=\"explore-item-desc\"], [class*=\"ItemDescription\"], p')?.textContent?.trim() || '';\n  var author = card.querySelector('[data-e2e=\"explore-item-user\"], [class*=\"Author\"], span[class*=\"user\"]')?.textContent?.trim() || '';\n  var views = card.querySelector('[class*=\"play\"], [class*=\"view\"]')?.textContent?.trim() || '';\n  var href = a ? a.getAttribute('href') : '';\n  if (href && !href.startsWith('http')) href = 'https://www.tiktok.com' + href;\n  if (desc || href) results.push({rank: idx+1, description: desc.slice(0,100), author: author, views: views, url: href});\n});\nreturn results.slice(0, 20);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

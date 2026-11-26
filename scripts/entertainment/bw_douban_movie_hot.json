@@ -1,0 +1,63 @@
+{
+ "id": "bw_douban_movie_hot",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-douban-movie-hot"
+ },
+ "name": "获取豆瓣热门电影",
+ "description": "来自 BrowserWing 内置脚本 douban-movie-hot（MIT）。",
+ "start_url": "https://movie.douban.com/chart",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://movie.douban.com/chart",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "const items = document.querySelectorAll('.item');\nconst list = [];\nitems.forEach((el, i) => {\n  const titleEl = el.querySelector('.title a, .pl2 a');\n  const ratingEl = el.querySelector('.rating_nums');\n  const imgEl = el.querySelector('img');\n  if (titleEl) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim().replace(/\\\\s+/g, ' '),\n      rating: ratingEl ? ratingEl.textContent.trim() : '',\n      url: titleEl.href || '',\n      cover: imgEl ? imgEl.src : '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

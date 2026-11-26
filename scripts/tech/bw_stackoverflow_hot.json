@@ -1,0 +1,48 @@
+{
+ "id": "bw_stackoverflow_hot",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "failing",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-stackoverflow-hot"
+ },
+ "name": "获取 Stack Overflow 热门问题",
+ "description": "来自 BrowserWing 内置脚本 stackoverflow-hot（MIT）。",
+ "start_url": "https://api.stackexchange.com/",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://api.stackexchange.com/",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "js",
+    "code": "return (async () => {\nconst resp = await fetch('https://api.stackexchange.com/2.3/questions?order=desc&sort=hot&site=stackoverflow&pagesize=25');\nconst data = await resp.json();\nreturn JSON.stringify(data.items.map((q, i) => ({\n  rank: i + 1,\n  title: q.title,\n  score: q.score,\n  answers: q.answer_count,\n  tags: q.tags.slice(0, 3).join(', '),\n  url: q.link,\n})));\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     128
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ]
+  ]
+ }
+}

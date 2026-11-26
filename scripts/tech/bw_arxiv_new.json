@@ -1,0 +1,63 @@
+{
+ "id": "bw_arxiv_new",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-arxiv-new"
+ },
+ "name": "Get latest arXiv CS.AI papers",
+ "description": "来自 BrowserWing 内置脚本 arxiv-new（MIT）。",
+ "start_url": "https://arxiv.org/list/cs.AI/recent",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://arxiv.org/list/cs.AI/recent",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('#dlpage dt, .list-identifier');\nvar titles = document.querySelectorAll('#dlpage dd .list-title, .mathjax');\nvar list = [];\nvar dts = document.querySelectorAll('#dlpage dt');\nvar dds = document.querySelectorAll('#dlpage dd');\nfor (var i = 0; i < Math.min(dts.length, 30); i++) {\n  var link = dts[i].querySelector('a[href*=\"/abs/\"]');\n  var titleEl = dds[i] ? dds[i].querySelector('.list-title') : null;\n  if (link && titleEl) {\n    list.push({rank: i+1, title: titleEl.textContent.replace('Title:','').trim(), url: 'https://arxiv.org' + link.getAttribute('href')});\n  }\n}\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

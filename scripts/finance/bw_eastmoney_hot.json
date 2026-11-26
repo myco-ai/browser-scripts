@@ -1,0 +1,63 @@
+{
+ "id": "bw_eastmoney_hot",
+ "version": 1,
+ "category": "finance",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-eastmoney-hot"
+ },
+ "name": "获取东方财富人气股票排行",
+ "description": "来自 BrowserWing 内置脚本 eastmoney-hot（MIT）。",
+ "start_url": "https://guba.eastmoney.com/rank/",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://guba.eastmoney.com/rank/",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var rows = document.querySelectorAll('table.rank_table tbody tr, #rankCont tr, [class*=\"rank\"] table tr');\nvar list = [];\nrows.forEach(function(tr, i) {\n  var tds = tr.querySelectorAll('td');\n  if (tds.length < 4) return;\n  var codeEl = tr.querySelector('a.stock_code, a[href*=\"list,\"]');\n  var nameEl = tr.querySelector('td.nametd a[title], td:nth-child(2) a');\n  var fansEl = tr.querySelector('td.fans, td:last-child');\n  if (nameEl) {\n    var code = codeEl ? codeEl.textContent.trim() : '';\n    list.push({\n      rank: list.length + 1,\n      symbol: code,\n      name: nameEl.getAttribute('title') || nameEl.textContent.trim(),\n      heat: fansEl ? fansEl.textContent.trim() : '',\n      url: 'https://guba.eastmoney.com/list,' + code + '.html',\n    });\n  }\n});\nreturn JSON.stringify(list.slice(0, 30));",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

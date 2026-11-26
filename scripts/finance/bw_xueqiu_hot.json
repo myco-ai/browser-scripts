@@ -1,0 +1,63 @@
+{
+ "id": "bw_xueqiu_hot",
+ "version": 1,
+ "category": "finance",
+ "requires_login": true,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-xueqiu-hot"
+ },
+ "name": "获取雪球热帖（需要登录雪球）",
+ "description": "来自 BrowserWing 内置脚本 xueqiu-hot（MIT）。需要先在 profile 里登录。",
+ "start_url": "https://xueqiu.com",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://xueqiu.com",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\nconst resp = await fetch('/statuses/hot/listV3.json?source=hot&page=1', {credentials: 'include'});\nconst data = await resp.json();\nconst items = data.items || [];\nreturn JSON.stringify(items.map((item, i) => {\n  var s = item.original_status || item;\n  return {\n    rank: i + 1,\n    author: s.user ? s.user.screen_name : '',\n    title: (s.description || s.text || '').replace(/<[^>]+>/g, '').slice(0, 80),\n    likes: s.fav_count || 0,\n    url: 'https://xueqiu.com' + (s.target || ''),\n  };\n}));\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

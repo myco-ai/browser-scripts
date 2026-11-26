@@ -1,0 +1,63 @@
+{
+ "id": "bw_nowcoder_hot",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-nowcoder-hot"
+ },
+ "name": "获取牛客网热门讨论",
+ "description": "来自 BrowserWing 内置脚本 nowcoder-hot（MIT）。",
+ "start_url": "https://www.nowcoder.com/feed/main/detail",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.nowcoder.com/feed/main/detail",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  for (var i = 0; i < 15; i++) {\n    if (document.querySelectorAll('[class*=\"feed-item\"], [class*=\"discuss-item\"], .nk-list-item, a[href*=\"/discuss/\"]').length > 2) break;\n    await new Promise(function(r){setTimeout(r, 500);});\n  }\n  var list = [], seen = {};\n  document.querySelectorAll('a[href*=\"/discuss/\"], a[href*=\"/feed/main/detail/\"]').forEach(function(a) {\n    var title = a.textContent.replace(/\\s+/g,' ').trim();\n    var href = a.href || a.getAttribute('href') || '';\n    if (!title || title.length < 6 || title.length > 150 || seen[title]) return;\n    if (/^\\d+$/.test(title) || title === '讨论' || title === '查看') return;\n    seen[title] = true;\n    if (!href.startsWith('http')) href = 'https://www.nowcoder.com' + href;\n    list.push({rank: list.length+1, title: title, url: href});\n  });\n  return list.slice(0, 30);\n})()\n})();",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

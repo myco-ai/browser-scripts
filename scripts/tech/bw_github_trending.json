@@ -1,0 +1,63 @@
+{
+ "id": "bw_github_trending",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-github-trending"
+ },
+ "name": "获取 GitHub Trending 仓库",
+ "description": "来自 BrowserWing 内置脚本 github-trending（MIT）。",
+ "start_url": "https://github.com/trending",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://github.com/trending",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var rows = document.querySelectorAll('article.Box-row, [class*=\"Box-row\"]');\nvar list = [];\nrows.forEach(function(row, i) {\n  var repoLink = row.querySelector('h2 a, h1 a');\n  var desc = row.querySelector('p');\n  var lang = row.querySelector('[itemprop=\"programmingLanguage\"], span[class*=\"repo-language-color\"] + span');\n  var stars = row.querySelector('a[href*=\"/stargazers\"], span.d-inline-block');\n  if (repoLink) {\n    var href = repoLink.getAttribute('href');\n    list.push({\n      rank: i + 1,\n      repo: href.replace(/^\\//, ''),\n      description: desc ? desc.textContent.trim() : '',\n      language: lang ? lang.textContent.trim() : '',\n      stars: stars ? stars.textContent.trim() : '',\n      url: 'https://github.com' + href,\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

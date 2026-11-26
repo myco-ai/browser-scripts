@@ -1,0 +1,69 @@
+{
+ "id": "bw_github_search",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-github-search"
+ },
+ "name": "Search GitHub repositories",
+ "description": "来自 BrowserWing 内置脚本 github-search（MIT）。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "keyword",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://github.com/search?q=${keyword}&type=repositories&s=stars",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('[data-testid=\"results-list\"] > div, .Box-row, .repo-list-item, [class*=\"search-title\"]');\nvar list = [];\nitems.forEach(function(el) {\n  var t = el.querySelector('a[href*=\"/\"] span, a.v-align-middle, a[class*=\"prc-Link\"], .search-title a');\n  if (!t) t = el.querySelector('a[href*=\"/\"]');\n  var d = el.querySelector('p, [class*=\"description\"], .search-match');\n  var star = '';\n  var s = el.querySelector('[class*=\"octicon-star\"], svg.octicon-star');\n  if (s && s.parentElement) star = s.parentElement.textContent.replace(/\\s+/g,'').trim();\n  if (t && list.length < 20) list.push({rank: list.length+1, name: t.textContent.replace(/\\s+/g,' ').trim(), url: t.closest('a') ? t.closest('a').href : (t.href || ''), description: d ? d.textContent.trim().slice(0,120) : '', stars: star});\n});\nreturn list;",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "bw_xiaohongshu_hot",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-xiaohongshu-hot"
+ },
+ "name": "获取小红书热门笔记（需要登录）",
+ "description": "来自 BrowserWing 内置脚本 xiaohongshu-hot（MIT）。需要先在 profile 里登录。",
+ "start_url": "https://www.xiaohongshu.com/explore",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.xiaohongshu.com/explore",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('[class*=\"note-item\"], [class*=\"feeds-page\"] section, a[href*=\"/explore/\"]');\nif (!items.length) items = document.querySelectorAll('.note-item, section.note-item');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('[class*=\"title\"], .title, span');\n  var authorEl = el.querySelector('[class*=\"author\"], [class*=\"name\"]');\n  var likeEl = el.querySelector('[class*=\"like\"], [class*=\"count\"]');\n  var linkEl = el.querySelector('a[href*=\"/explore/\"], a[href*=\"/discovery/\"]');\n  if (titleEl && titleEl.textContent.trim()) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      author: authorEl ? authorEl.textContent.trim() : '',\n      likes: likeEl ? likeEl.textContent.trim() : '',\n      url: linkEl ? linkEl.href : '',\n    });\n  }\n});\nreturn JSON.stringify(list.slice(0, 30));",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

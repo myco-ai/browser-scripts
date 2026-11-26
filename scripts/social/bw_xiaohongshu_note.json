@@ -1,0 +1,69 @@
+{
+ "id": "bw_xiaohongshu_note",
+ "version": 1,
+ "category": "social",
+ "requires_login": true,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-xiaohongshu-note"
+ },
+ "name": "获取小红书笔记详情（标题/正文/点赞/收藏/评论）",
+ "description": "来自 BrowserWing 内置脚本 xiaohongshu-note（MIT）。需要先在 profile 里登录。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "url",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "${url}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\n(async function() {\n  await new Promise(function(r){ setTimeout(r, 1000); });\n  var title = '', content = '', author = '', likes = '', collects = '', comments = '';\n  var t = document.querySelector('#detail-title, .title, .note-title');\n  if (t) title = t.textContent.trim();\n  var d = document.querySelector('#detail-desc, .desc, .note-desc, [class*=\"note-text\"]');\n  if (d) content = d.textContent.trim();\n  var u = document.querySelector('.username, .author .name, [class*=\"user-name\"]');\n  if (u) author = u.textContent.trim();\n  var interact = document.querySelector('.interact-container, .note-detail .engage-bar, [class*=\"interact\"]');\n  var scope = interact || document;\n  var likeEl = scope.querySelector('.like-wrapper .count, [class*=\"like\"] .count, [data-testid=\"like-count\"]');\n  if (likeEl) likes = likeEl.textContent.trim();\n  var collectEl = scope.querySelector('.collect-wrapper .count, [class*=\"collect\"] .count');\n  if (collectEl) collects = collectEl.textContent.trim();\n  var commentEl = scope.querySelector('.chat-wrapper .count, [class*=\"comment\"] .count');\n  if (commentEl) comments = commentEl.textContent.trim();\n  var tags = [];\n  document.querySelectorAll('a.tag, [class*=\"tag\"] a, a[href*=\"search_result\"]').forEach(function(a) {\n    var txt = a.textContent.trim().replace(/^#/, '');\n    if (txt && tags.indexOf(txt) === -1) tags.push(txt);\n  });\n  return {title: title, author: author, content: content.substring(0, 2000), likes: likes, collects: collects, comments: comments, tags: tags, url: location.href};\n})()\n})();",
+    "title": "提取数据",
+    "into": "note_detail",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

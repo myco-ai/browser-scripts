@@ -1,0 +1,63 @@
+{
+ "id": "bw_reddit_popular",
+ "version": 1,
+ "category": "social",
+ "requires_login": false,
+ "status": "failing",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-reddit-popular"
+ },
+ "name": "获取 Reddit 热门帖子",
+ "description": "来自 BrowserWing 内置脚本 reddit-popular（MIT）。",
+ "start_url": "https://www.reddit.com",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.reddit.com",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "return (async () => {\nconst resp = await fetch('/r/popular.json?limit=25&raw_json=1');\nconst data = await resp.json();\nconst posts = data.data.children;\nreturn JSON.stringify(posts.map((p, i) => ({\n  rank: i + 1,\n  title: p.data.title,\n  subreddit: p.data.subreddit,\n  score: p.data.score,\n  comments: p.data.num_comments,\n  url: 'https://www.reddit.com' + p.data.permalink,\n})));\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

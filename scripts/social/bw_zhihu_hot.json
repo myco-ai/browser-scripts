@@ -1,0 +1,63 @@
+{
+ "id": "bw_zhihu_hot",
+ "version": 1,
+ "category": "social",
+ "requires_login": false,
+ "status": "failing",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-zhihu-hot"
+ },
+ "name": "获取知乎热榜 Top 50",
+ "description": "来自 BrowserWing 内置脚本 zhihu-hot（MIT）。",
+ "start_url": "https://www.zhihu.com/hot",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.zhihu.com/hot",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('[class*=\"HotItem\"]');\nif (!items.length) items = document.querySelectorAll('.HotList-item');\nif (!items.length) items = document.querySelectorAll('section a[href*=\"/question/\"]');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('[class*=\"HotItem-title\"], .HotList-itemTitle, h2');\n  var metricEl = el.querySelector('[class*=\"HotItem-metrics\"], .HotList-itemMetrics');\n  var linkEl = el.closest('a') || el.querySelector('a');\n  if (titleEl) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      heat: metricEl ? metricEl.textContent.trim() : '',\n      url: linkEl ? linkEl.href : '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

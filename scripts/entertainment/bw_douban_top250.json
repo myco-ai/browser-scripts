@@ -1,0 +1,63 @@
+{
+ "id": "bw_douban_top250",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-douban-top250"
+ },
+ "name": "获取豆瓣电影 Top 250",
+ "description": "来自 BrowserWing 内置脚本 douban-top250（MIT）。",
+ "start_url": "https://movie.douban.com/top250",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://movie.douban.com/top250",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('.item, ol.grid_view li');\nvar list = [];\nitems.forEach(function(el) {\n  var rankEl = el.querySelector('.pic em, em');\n  var titleEl = el.querySelector('.title, .hd a span:first-child');\n  var ratingEl = el.querySelector('.rating_num, [class*=\"rating_num\"]');\n  var linkEl = el.querySelector('a[href*=\"subject\"]');\n  if (titleEl) {\n    list.push({\n      rank: rankEl ? parseInt(rankEl.textContent) : list.length + 1,\n      title: titleEl.textContent.trim(),\n      rating: ratingEl ? ratingEl.textContent.trim() : '',\n      url: linkEl ? linkEl.href : '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

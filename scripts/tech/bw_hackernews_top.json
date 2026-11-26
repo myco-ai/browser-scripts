@@ -1,0 +1,48 @@
+{
+ "id": "bw_hackernews_top",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-hackernews-top"
+ },
+ "name": "获取 Hacker News 当前热门文章",
+ "description": "来自 BrowserWing 内置脚本 hackernews-top（MIT）。",
+ "start_url": "https://hacker-news.firebaseio.com/",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://hacker-news.firebaseio.com/",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "js",
+    "code": "return (async () => {\nconst idsResp = await fetch('https://hacker-news.firebaseio.com/v0/topstories.json');\nconst ids = await idsResp.json();\nconst top20 = ids.slice(0, 20);\nconst stories = await Promise.all(top20.map(async (id) => {\n  const r = await fetch('https://hacker-news.firebaseio.com/v0/item/' + id + '.json');\n  return r.json();\n}));\nreturn JSON.stringify(stories.map((s, i) => ({\n  rank: i + 1,\n  title: s.title,\n  score: s.score,\n  author: s.by,\n  comments: s.descendants || 0,\n  url: s.url || ('https://news.ycombinator.com/item?id=' + s.id),\n})));\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     128
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ]
+  ]
+ }
+}

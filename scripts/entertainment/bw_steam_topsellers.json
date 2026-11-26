@@ -1,0 +1,63 @@
+{
+ "id": "bw_steam_topsellers",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-steam-topsellers"
+ },
+ "name": "Get Steam top sellers",
+ "description": "来自 BrowserWing 内置脚本 steam-topsellers（MIT）。",
+ "start_url": "https://store.steampowered.com/search/?filter=topsellers",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://store.steampowered.com/search/?filter=topsellers",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('#search_resultsRows a');\nvar list = [];\nitems.forEach(function(el, i) {\n  var t = el.querySelector('.title');\n  var p = el.querySelector('.discount_final_price, .search_price');\n  if (t && list.length < 30) list.push({rank: list.length+1, name: t.textContent.trim(), url: el.href, price: p ? p.textContent.trim() : ''});\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

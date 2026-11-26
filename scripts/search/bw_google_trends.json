@@ -1,0 +1,63 @@
+{
+ "id": "bw_google_trends",
+ "version": 1,
+ "category": "search",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-google-trends"
+ },
+ "name": "Google Trends daily trending searches",
+ "description": "来自 BrowserWing 内置脚本 google-trends（MIT）。",
+ "start_url": "https://trends.google.com/trending?geo=US&hours=24",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://trends.google.com/trending?geo=US&hours=24",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var results = [], seen = {};\ndocument.querySelectorAll('tr, [class*=\"feed-item\"], [class*=\"trending-item\"], [role=\"row\"]').forEach(function(row, idx) {\n  var cells = row.querySelectorAll('td, [role=\"cell\"]');\n  if (cells.length >= 2) {\n    var title = cells[0].textContent.replace(/\\s+/g,' ').trim();\n    var traffic = cells.length > 1 ? cells[1].textContent.replace(/\\s+/g,' ').trim() : '';\n    if (title && title.length > 1 && title.length < 80 && !seen[title]) {\n      seen[title] = true;\n      results.push({rank: results.length+1, title: title, traffic: traffic});\n    }\n  }\n});\nif (results.length === 0) {\n  document.querySelectorAll('[class*=\"details\"] a, [class*=\"title\"], .mZ3RIc').forEach(function(el) {\n    var t = el.textContent.replace(/\\s+/g,' ').trim();\n    if (t && t.length > 2 && t.length < 80 && !seen[t]) {\n      seen[t] = true;\n      results.push({rank: results.length+1, title: t});\n    }\n  });\n}\nreturn results.slice(0, 30);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

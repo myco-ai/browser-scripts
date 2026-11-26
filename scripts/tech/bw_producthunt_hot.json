@@ -1,0 +1,63 @@
+{
+ "id": "bw_producthunt_hot",
+ "version": 1,
+ "category": "tech",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-producthunt-hot"
+ },
+ "name": "获取 Product Hunt 今日热门产品",
+ "description": "来自 BrowserWing 内置脚本 producthunt-hot（MIT）。",
+ "start_url": "https://www.producthunt.com",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.producthunt.com",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var links = document.querySelectorAll('a[href^=\"/posts/\"]');\nvar seen = {};\nvar list = [];\nlinks.forEach(function(a) {\n  var href = a.getAttribute('href');\n  if (!href || href.includes('/reviews') || seen[href]) return;\n  seen[href] = true;\n  var name = a.textContent.trim();\n  if (!name || name.length > 100) return;\n  list.push({\n    rank: list.length + 1,\n    name: name,\n    url: 'https://www.producthunt.com' + href,\n  });\n});\nreturn JSON.stringify(list.slice(0, 20));",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

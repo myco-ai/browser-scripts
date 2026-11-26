@@ -1,0 +1,69 @@
+{
+ "id": "bw_dictionary_lookup",
+ "version": 1,
+ "category": "reading",
+ "requires_login": false,
+ "status": "needs_input",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-dictionary-lookup"
+ },
+ "name": "English dictionary word lookup",
+ "description": "来自 BrowserWing 内置脚本 dictionary-lookup（MIT）。",
+ "start_url": "",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [
+  {
+   "name": "word",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/${word}",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 4000,
+    "title": "等 4 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "try {\n  var text = document.body?.innerText || document.querySelector('pre')?.textContent || '';\n  var data = JSON.parse(text);\n  if (!Array.isArray(data)) return [{error: data?.message || 'Word not found'}];\n  return data.map(function(entry) {\n    var meanings = (entry.meanings || []).map(function(m) {\n      return {partOfSpeech: m.partOfSpeech, definitions: (m.definitions || []).slice(0,3).map(function(d){return d.definition;})};\n    });\n    return {word: entry.word, phonetic: entry.phonetic || '', phonetics: (entry.phonetics||[]).map(function(p){return p.text||'';}).filter(Boolean).join(', '), meanings: meanings};\n  });\n} catch(e) { return [{error: 'Failed to parse dictionary data'}]; }",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "id": "bw_youtube_trending",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-youtube-trending"
+ },
+ "name": "Get YouTube trending videos",
+ "description": "来自 BrowserWing 内置脚本 youtube-trending（MIT）。",
+ "start_url": "https://www.youtube.com/feed/trending",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.youtube.com/feed/trending",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('ytd-video-renderer, ytd-rich-item-renderer');\nvar list = [];\nitems.forEach(function(el, i) {\n  var t = el.querySelector('#video-title');\n  var c = el.querySelector('#channel-name a, ytd-channel-name a');\n  var v = el.querySelector('#metadata-line span');\n  if (t && list.length < 30) list.push({rank: list.length+1, title: t.textContent.trim(), url: t.href || '', channel: c ? c.textContent.trim() : '', views: v ? v.textContent.trim() : ''});\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

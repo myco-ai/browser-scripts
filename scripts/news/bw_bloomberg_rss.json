@@ -1,0 +1,63 @@
+{
+ "id": "bw_bloomberg_rss",
+ "version": 1,
+ "category": "news",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-bloomberg-rss"
+ },
+ "name": "Bloomberg top headlines via RSS",
+ "description": "来自 BrowserWing 内置脚本 bloomberg-rss（MIT）。",
+ "start_url": "https://feeds.bloomberg.com/news.rss",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://feeds.bloomberg.com/news.rss",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('item, entry');\nvar results = [];\nitems.forEach(function(item, idx) {\n  var title = (item.querySelector('title')?.textContent || '').trim();\n  var link = (item.querySelector('link')?.textContent || item.querySelector('link')?.getAttribute('href') || '').trim();\n  var desc = (item.querySelector('description')?.textContent || '').replace(/<[^>]*>/g,'').trim().slice(0, 200);\n  var date = (item.querySelector('pubDate, published, updated')?.textContent || '').trim();\n  if (title) results.push({rank: idx+1, title: title, link: link, summary: desc, date: date});\n});\nreturn results.slice(0, 20);",
+    "title": "提取数据",
+    "into": "result",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

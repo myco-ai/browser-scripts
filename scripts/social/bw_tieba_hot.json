@@ -1,0 +1,63 @@
+{
+ "id": "bw_tieba_hot",
+ "version": 1,
+ "category": "social",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-tieba-hot"
+ },
+ "name": "获取百度贴吧热议话题",
+ "description": "来自 BrowserWing 内置脚本 tieba-hot（MIT）。",
+ "start_url": "https://tieba.baidu.com/hottopic/browse/topicList?res_type=1",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://tieba.baidu.com/hottopic/browse/topicList?res_type=1",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 2000,
+    "title": "等 2 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var items = document.querySelectorAll('li.topic-top-item, [class*=\"topic-item\"], .topic-list li');\nvar list = [];\nitems.forEach(function(el, i) {\n  var titleEl = el.querySelector('a.topic-text, [class*=\"topic-text\"], a');\n  var numEl = el.querySelector('span.topic-num, [class*=\"topic-num\"]');\n  var descEl = el.querySelector('p.topic-top-item-desc, [class*=\"desc\"]');\n  if (titleEl && titleEl.textContent.trim()) {\n    list.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim(),\n      discussions: numEl ? numEl.textContent.trim() : '',\n      description: descEl ? descEl.textContent.trim() : '',\n      url: titleEl.href || '',\n    });\n  }\n});\nreturn JSON.stringify(list);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

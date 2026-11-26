@@ -1,0 +1,63 @@
+{
+ "id": "bw_imdb_trending",
+ "version": 1,
+ "category": "entertainment",
+ "requires_login": false,
+ "status": "empty",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-imdb-trending"
+ },
+ "name": "获取 IMDB 热门电影",
+ "description": "来自 BrowserWing 内置脚本 imdb-trending（MIT）。",
+ "start_url": "https://www.imdb.com/chart/moviemeter/",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://www.imdb.com/chart/moviemeter/",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "wait",
+    "wait": "time",
+    "ms": 3000,
+    "title": "等 3 秒",
+    "pos": [
+     0,
+     128
+    ]
+   },
+   {
+    "id": "n3",
+    "type": "js",
+    "code": "var scripts = document.querySelectorAll('script[type=\"application/ld+json\"]');\nfor (var s of scripts) {\n  try {\n    var json = JSON.parse(s.textContent);\n    if (json['@type'] === 'ItemList' && json.itemListElement) {\n      var list = json.itemListElement.slice(0, 25).map(function(el, i) {\n        var item = el.item || el;\n        return {\n          rank: el.position || i + 1,\n          title: item.name || '',\n          rating: item.aggregateRating ? item.aggregateRating.ratingValue : '',\n          genre: Array.isArray(item.genre) ? item.genre.join(', ') : (item.genre || ''),\n          url: item.url ? (item.url.startsWith('http') ? item.url : 'https://www.imdb.com' + item.url) : '',\n        };\n      });\n      return JSON.stringify(list);\n    }\n  } catch(e) {}\n}\nvar rows = document.querySelectorAll('.ipc-metadata-list-summary-item, li[class*=\"ipc-metadata-list\"]');\nvar fallback = [];\nrows.forEach(function(row, i) {\n  var titleEl = row.querySelector('h3, [class*=\"title\"]');\n  var ratingEl = row.querySelector('[class*=\"rating\"], [aria-label*=\"rating\"]');\n  if (titleEl && i < 25) {\n    fallback.push({\n      rank: i + 1,\n      title: titleEl.textContent.trim().replace(/^\\d+\\.\\s*/, ''),\n      rating: ratingEl ? ratingEl.textContent.trim() : '',\n      url: '',\n    });\n  }\n});\nreturn JSON.stringify(fallback);",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     256
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ],
+   [
+    "n2",
+    "n3"
+   ]
+  ]
+ }
+}

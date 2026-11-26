@@ -1,0 +1,48 @@
+{
+ "id": "bw_sinafinance_rank",
+ "version": 1,
+ "category": "finance",
+ "requires_login": false,
+ "status": "verified",
+ "origin": {
+  "source": "BrowserWing builtin-scripts (MIT)",
+  "id": "builtin-sinafinance-rank"
+ },
+ "name": "获取新浪财经涨幅排行榜",
+ "description": "来自 BrowserWing 内置脚本 sinafinance-rank（MIT）。",
+ "start_url": "https://vip.stock.finance.sina.com.cn/",
+ "source": "manual",
+ "on_error": "stop",
+ "params": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "navigate",
+    "url": "https://vip.stock.finance.sina.com.cn/",
+    "title": "打开页面",
+    "pos": [
+     0,
+     0
+    ]
+   },
+   {
+    "id": "n2",
+    "type": "js",
+    "code": "return (async () => {\nconst resp = await fetch('https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?page=1&num=20&sort=changepercent&asc=0&node=hs_a&symbol=&_s_r_a=auto');\nconst data = await resp.json();\nreturn JSON.stringify(data.map((s, i) => ({\n  rank: i + 1,\n  symbol: s.symbol,\n  name: s.name,\n  price: s.trade,\n  change_percent: s.changepercent + '%',\n  volume: s.volume,\n})));\n})();",
+    "title": "提取数据",
+    "into": "hot_list",
+    "pos": [
+     0,
+     128
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "n1",
+    "n2"
+   ]
+  ]
+ }
+}
