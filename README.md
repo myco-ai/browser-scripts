@@ -33,6 +33,9 @@ here without releasing the App.
 
 CI runs `node tools/build.mjs --check` on every push and pull request.
 
+`tools/import_browserwing.py` converts BrowserWing's `builtin-scripts/` into
+this format for review (see its header for the steps).
+
 ## Origin
 
 The first scripts were converted from
